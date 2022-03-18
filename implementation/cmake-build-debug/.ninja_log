@@ -1,0 +1,19 @@
+# ninja log v5
+1	160	1647625598122411386	CMakeFiles/test.dir/gameplay/Special.cpp.o	5297454ee587c269
+0	411	1647626686066690332	CMakeFiles/test.dir/main.cpp.o	fca7560a6dd3b631
+1	445	1647626686098687965	CMakeFiles/test.dir/gameplay/MapObject.cpp.o	47f97886697fd77b
+1	556	1647626821560938357	CMakeFiles/test.dir/gameplay/MapMaster.cpp.o	387502a93bdc249a
+0	384	1647627149346642989	CMakeFiles/test.dir/main.cpp.o	fca7560a6dd3b631
+1	430	1647627149390640062	CMakeFiles/test.dir/gameplay/MapObject.cpp.o	47f97886697fd77b
+1	616	1647627149578627558	CMakeFiles/test.dir/gameplay/MapMaster.cpp.o	387502a93bdc249a
+1	401	1647627311327928936	CMakeFiles/test.dir/main.cpp.o	fca7560a6dd3b631
+1	428	1647627311351927355	CMakeFiles/test.dir/gameplay/MapObject.cpp.o	47f97886697fd77b
+1	513	1647627311435921825	CMakeFiles/test.dir/gameplay/MapMaster.cpp.o	387502a93bdc249a
+1	397	1647627328050828332	CMakeFiles/test.dir/gameplay/GameMap.cpp.o	7f2c726dd64d49c3
+398	501	1647627328154821490	test	f605fc9dbb837882
+0	150	1647630327462163207	CMakeFiles/test.dir/gameplay/Special.cpp.o	5297454ee587c269
+1	491	1647634704429211778	CMakeFiles/test.dir/gameplay/MapObject.cpp.o	47f97886697fd77b
+0	549	1647634704489181776	CMakeFiles/test.dir/main.cpp.o	fca7560a6dd3b631
+1	570	1647634704509171775	CMakeFiles/test.dir/gameplay/MapMaster.cpp.o	387502a93bdc249a
+1	606	1647634704545153774	CMakeFiles/test.dir/gameplay/GameMap.cpp.o	7f2c726dd64d49c3
+606	697	1647634704633109770	test	f605fc9dbb837882
