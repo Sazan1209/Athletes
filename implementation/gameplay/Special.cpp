@@ -3,6 +3,13 @@
 //
 
 #include "Special.h"
-
+#include "GameMap.h"
+#include "MapObject.h"
 
 Special::Special(int id, int specialType) : id(id), specialType(specialType){ }
+
+void Flag::specialAct() { }
+
+bool Flag::checkIfRun(GameMap &m) { return m.getByCoord(coord).isSelectable; }
+
+Flag::Flag(int id, size_t coord) : Special(id, FLAG), coord(coord) { }

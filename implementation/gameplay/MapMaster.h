@@ -25,6 +25,7 @@ private:
 
     bool moveObj(int id, int dir, std::bitset<maxObjCount> &currMove);
 public:
+    bool didWin = false; //todo remove this
     GameMap m; //todo move m back to private
     MapMaster(size_t n, size_t m);
     void move(const vector<int> &athleteId, int dir);

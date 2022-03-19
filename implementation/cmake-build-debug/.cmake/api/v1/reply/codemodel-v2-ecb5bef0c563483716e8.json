@@ -34,9 +34,9 @@
 			[
 				{
 					"directoryIndex" : 0,
-					"id" : "test::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-test-Debug-d57702d3a30a66b73929.json",
-					"name" : "test",
+					"id" : "level1::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-level1-Debug-73c689d33362b98e8c66.json",
+					"name" : "level1",
 					"projectIndex" : 0
 				}
 			]

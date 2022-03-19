@@ -14,8 +14,8 @@ void MapMaster::move(const vector<int> &athleteId, int dir) {
     //Check which objects have to be moved
     for (int currId : athleteId){
         std::bitset<maxObjCount> currMove = isMoved;
-        moveObj(currId, dir,  currMove);
-        isMoved |= currMove;
+        if (moveObj(currId, dir,  currMove) )
+            isMoved |= currMove;
     }
 
     for (int currId = 0; currId < maxObjCount; currId ++){
@@ -29,8 +29,8 @@ void MapMaster::move(const vector<int> &athleteId, int dir) {
         //todo send updates to graphic module
     }
 
-    //if (checkSpecial())
-    //    checkUpdates(checkFall);
+    if (checkSpecial())
+        checkUpdates(checkFall);
 
     while (checkFall.any()){
         isMoved.reset();
@@ -53,8 +53,8 @@ void MapMaster::move(const vector<int> &athleteId, int dir) {
             //todo send updates to graphic module
         }
 
-        //if (checkSpecial())
-        //    checkUpdates(newCheckFall);
+        if (checkSpecial())
+            checkUpdates(newCheckFall);
 
         checkFall = newCheckFall;
     }
@@ -74,7 +74,7 @@ bool MapMaster::moveObj(int id, int dir, std::bitset<maxObjCount> &currMove) {
             bool res = true;
             for (int offset: curr.dirOffsets[dir]) {
                 int nextId = m.getId(curr.coord + offset);
-                if ( !(res &= moveObj(nextId, dir, currMove)) ) break; // If !res break
+                if ( !(res &= moveObj(nextId, dir, currMove)) ){} break; // If !res break
             }
             return res;
         }
@@ -91,12 +91,15 @@ bool MapMaster::moveObj(int id, int dir, std::bitset<maxObjCount> &currMove) {
             currMove[curr.id] = true;
             if (!moveObj((m.getId(curr.coord + step[DOWN])), dir, currMove))
                 return false;
-            if (m.getByCoord(curr.coord + step[RIGHT]).dirMoveType[dir] != EMPTY &&
-                m.getByCoord(curr.coord + step[LEFT] ).dirMoveType[dir] != EMPTY){
+            if (m.getByCoord(curr.coord + step[RIGHT] + step[DOWN]).dirMoveType[dir] != EMPTY &&
+                m.getByCoord(curr.coord + step[LEFT] + step[DOWN]).dirMoveType[dir] != EMPTY){
                 std::bitset<maxObjCount> temp = currMove;
-                if (moveObj((m.getId(curr.coord + step[RIGHT])), dir, temp)){
+                if (moveObj((m.getId(curr.coord + step[RIGHT] + step[DOWN])), dir, temp)){
                     currMove |= temp;
-                } else if (moveObj((m.getId(curr.coord + step[LEFT])), dir, currMove)){
+                    return true;
+                } else if (moveObj((m.getId(curr.coord + step[LEFT] + step[DOWN])), dir, currMove)){
+                    return true;
+                } else{
                     return false;
                 }
             }
@@ -111,15 +114,19 @@ step{-static_cast<int>(m), 1, static_cast<int>(m), -1 },
 toUpdate(){ }
 
 bool MapMaster::checkSpecial() {
-    bool res = false;
+    bool checkUpdates = false;
     for (Special *obj : specList){
-        if (obj -> checkIfRun()){
-            res = true;
-            obj -> specialAct();
+        if (obj -> checkIfRun(m)){
+            switch (obj -> specialType) {
+                case FLAG:{
+                    //todo send message to graphic module
+                    didWin = true;
+                }
+            }
             //todo implement actions based on specialType
         }
     }
-    return res;
+    return checkUpdates;
 }
 
 void MapMaster::checkUpdates(std::bitset<maxObjCount> &checkFall) {

@@ -5,16 +5,25 @@
 #ifndef ATHLETES_SPECIAL_H
 #define ATHLETES_SPECIAL_H
 
-#include <vector>
+#include <cstdlib>
+class GameMap;
 
 class Special {
 public:
     const int id;
     int specialType;
     virtual void specialAct() = 0;
-    virtual bool checkIfRun() = 0;
-    explicit Special(int id, int specialType);
+    virtual bool checkIfRun(GameMap &m) = 0;
+    Special(int id, int specialType);
 };
 
+class Flag : public Special{
+public:
+    void specialAct() override;
+    bool checkIfRun(GameMap &m) override;
+    Flag(int id, size_t coord);
+private:
+    const size_t coord;
+};
 
 #endif //ATHLETES_SPECIAL_H

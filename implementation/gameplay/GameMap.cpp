@@ -5,8 +5,10 @@
 #include "GameMap.h"
 #include "MapObject.h"
 
-GameMap::GameMap(size_t n, size_t m): n(n), m(m), objList() {
+GameMap::GameMap(size_t n, size_t m): n(n), m(m) {
     grid = new int[n * m];
+    auto empty = new Empty();
+    objList.insert({0, *empty});
 }
 
 GameMap::~GameMap() {
@@ -25,4 +27,7 @@ void GameMap::place(MapObject &curr, size_t coord) {
 MapObject &GameMap::getById(int id) { return objList.at(id); }
 
 int GameMap::getId(size_t coord) {return grid[coord]; }
+
+//if grid[coord] == id then grid[coord] = 0
+void GameMap::unset(size_t coord, int id) {grid[coord] *= (grid[coord] != id);}
 

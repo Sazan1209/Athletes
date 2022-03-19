@@ -14,7 +14,7 @@ enum moveType{
 };
 
 enum specialType{
-    TOUCH
+    FLAG
 };
 
 enum dir{

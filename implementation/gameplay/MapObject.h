@@ -17,6 +17,7 @@ public:
 
     const int id;
 
+    bool isSelectable = false;
     size_t coord;
     vector<int> dirOffsets[4];
     int dirMoveType[4];
@@ -24,6 +25,7 @@ public:
     virtual void place(GameMap &m, size_t coord) = 0;
     virtual void displace(GameMap &m) = 0;
     MapObject(int id, const vector<int> dirOffsets[4], const int dirMoveType[4]);
+    //Used for non-movable objects. Does not initialise dirOffsets
     MapObject(int id, int moveType);
 };
 
@@ -52,6 +54,13 @@ public:
     explicit levelBord(const vector<int> &bordAbsolute);
 private:
     vector<int> bordAbsolute;
+};
+
+class Empty : public MapObject{
+public:
+    void place(GameMap &m, size_t coord) override;
+    void displace(GameMap &m) override;
+    Empty();
 };
 
 #endif //ATHLETES_MAPOBJECT_H

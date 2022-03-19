@@ -1,7 +1,7 @@
 project(athletes)
 
 add_executable(
-        test
+        level1
         main.cpp
         gameplay/MapMaster.h
         gameplay/MapMaster.cpp
@@ -12,3 +12,5 @@ add_executable(
         gameplay/Special.cpp
         enums.h
 )
+
+set(EXECUTABLE_OUTPUT_PATH  ${CMAKE_SOURCE_DIR}/exe)

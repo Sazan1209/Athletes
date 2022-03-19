@@ -15,6 +15,7 @@ public:
     // Sets the grid cell with coordinate coord with id
     // Does not check for out of bound errors
     void set(size_t coord, int id);
+    void unset(size_t coord, int id);
     // Returns the object at coordinate coord
     int getId(size_t coord);
     MapObject& getByCoord(size_t coord);
