@@ -25,19 +25,4 @@ target_include_directories(
 )
 
 
-add_executable(
-        levelCreator
-        filesystem/level1.cpp
-        filesystem/LevelCreator.cpp
-        ${src}
-)
-
-target_include_directories(
-        levelCreator
-        PRIVATE
-        ${CMAKE_SOURCE_DIR}/gameplay
-        ${CMAKE_SOURCE_DIR}/filesystem
-        ${CMAKE_SOURCE_DIR}
-)
-
 set(EXECUTABLE_OUTPUT_PATH  ${CMAKE_SOURCE_DIR}/exe)

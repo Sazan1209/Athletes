@@ -1,4 +1,0 @@
-/home/mikhail/homework/atp_project/implementation/cmake-build-debug/CMakeFiles/edit_cache.dir
-/home/mikhail/homework/atp_project/implementation/cmake-build-debug/CMakeFiles/rebuild_cache.dir
-/home/mikhail/homework/atp_project/implementation/cmake-build-debug/CMakeFiles/levelCreator.dir
-/home/mikhail/homework/atp_project/implementation/cmake-build-debug/CMakeFiles/athletes.dir
