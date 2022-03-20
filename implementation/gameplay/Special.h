@@ -15,6 +15,7 @@ public:
     virtual void specialAct() = 0;
     virtual bool checkIfRun(GameMap &m) = 0;
     Special(int id, int specialType);
+    virtual ~Special() = default;
 };
 
 class Flag : public Special{
@@ -22,6 +23,8 @@ public:
     void specialAct() override;
     bool checkIfRun(GameMap &m) override;
     Flag(int id, size_t coord);
+    ~Flag() override = default;
+    size_t get_coord();
 private:
     const size_t coord;
 };

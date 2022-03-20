@@ -6,7 +6,6 @@
 #define ATHLETES_MAPOBJECT_H
 
 #include <vector>
-#include "../enums.h"
 
 using std::vector;
 
@@ -27,6 +26,7 @@ public:
     MapObject(int id, const vector<int> dirOffsets[4], const int dirMoveType[4]);
     //Used for non-movable objects. Does not initialise dirOffsets
     MapObject(int id, int moveType);
+    virtual ~MapObject() = default;
 };
 
 class Single : public MapObject {
@@ -34,24 +34,26 @@ public:
     void place(GameMap &m, size_t coord) override;
     void displace(GameMap &m) override;
     Single(int id, int m, const int dirMoveType[4]);
+    ~Single() override = default;
 };
 
 class Wonky : public MapObject {
 public:
     void place(GameMap &m, size_t coord) override;
-
     void displace(GameMap &m) override;
-
+    Wonky(int id, const vector<int> dirOffsets[4], const int dirMoveType[4], vector<int> &bordOffset);
+    vector<int>& get_bord();
 private:
     vector<int> bordOffset;
-
 };
 
-class levelBord : public MapObject {
+class LevelBord : public MapObject {
 public:
     void place(GameMap &m, size_t coord) override;
     void displace(GameMap &m) override;
-    explicit levelBord(const vector<int> &bordAbsolute);
+    explicit LevelBord(const vector<int> &bordAbsolute);
+    ~LevelBord() override = default;
+    vector<int> &get_bord();
 private:
     vector<int> bordAbsolute;
 };
@@ -61,6 +63,7 @@ public:
     void place(GameMap &m, size_t coord) override;
     void displace(GameMap &m) override;
     Empty();
+    ~Empty() override = default;
 };
 
 #endif //ATHLETES_MAPOBJECT_H

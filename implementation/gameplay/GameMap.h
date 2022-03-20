@@ -22,14 +22,14 @@ public:
     MapObject& getById(int id);
     //Places an object on map with coordinate coord
     //Cannot be called more than once per object
-    void place(MapObject &curr, size_t coord);
+    void place(MapObject *curr, size_t coord);
     GameMap(size_t n, size_t m);
     ~GameMap();
 
 private:
     const size_t n, m;
     int* grid;
-    std::unordered_map<int, MapObject &> objList;
+    std::unordered_map<int, MapObject *> objList;
 };
 
 

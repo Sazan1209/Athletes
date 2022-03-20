@@ -5,6 +5,8 @@
 #ifndef ATHLETES_ENUMS_H
 #define ATHLETES_ENUMS_H
 
+
+
 enum moveType{
     ATHLETE_UP,
     ATHLETE_DOWN,

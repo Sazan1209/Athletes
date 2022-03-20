@@ -2,6 +2,7 @@
 // Created by mikhail on 12.03.2022.
 //
 
+#include "enums.h"
 #include "MapMaster.h"
 #include "MapObject.h"
 #include "Special.h"
@@ -144,7 +145,13 @@ void MapMaster::update(int id) {
     toUpdate.push(checkFall);
 }
 
-void MapMaster::placeObj(MapObject &curr, size_t coord) { m.place(curr, coord); }
+void MapMaster::placeObj(MapObject *curr, size_t coord) { m.place(curr, coord); }
 
 void MapMaster::placeSpec(Special *curr) {specList.push_back(curr);}
+
+MapMaster::~MapMaster() {
+    for (auto curr : specList){
+        delete curr;
+    }
+}
 

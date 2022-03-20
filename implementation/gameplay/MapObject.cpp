@@ -2,6 +2,7 @@
 // Created by mikhail on 12.03.2022.
 //
 
+#include "enums.h"
 #include "MapObject.h"
 #include "GameMap.h"
 
@@ -28,11 +29,18 @@ void Wonky::place(GameMap &m, size_t newCoord) {
 
 void Wonky::displace(GameMap &m) { for (int i : bordOffset) m.unset(coord + i, id); }
 
-void levelBord::place(GameMap &m, size_t newCoord) { for(int i : bordAbsolute) m.set(i, id); }
+vector<int> &Wonky::get_bord() { return bordOffset; }
 
-void levelBord::displace(GameMap &m) { for(int i : bordAbsolute) m.unset(i, id); }
+Wonky::Wonky(int id, const vector<int> *dirOffsets, const int *dirMoveType, vector<int> &bordOffset) :
+MapObject(id, dirOffsets, dirMoveType), bordOffset(bordOffset){ }
 
-levelBord::levelBord(const vector<int> &bordAbsolute) : bordAbsolute(bordAbsolute), MapObject(1, NONE) { }
+void LevelBord::place(GameMap &m, size_t newCoord) { for(int i : bordAbsolute) m.set(i, id); }
+
+void LevelBord::displace(GameMap &m) { for(int i : bordAbsolute) m.unset(i, id); }
+
+LevelBord::LevelBord(const vector<int> &bordAbsolute) : bordAbsolute(bordAbsolute), MapObject(1, NONE) { }
+
+vector<int> &LevelBord::get_bord() {return bordAbsolute; }
 
 MapObject::MapObject(int id, const vector<int> dirOffsets[4], const int dirMoveType[4]) : id(id) {
     for (size_t i = 0; i < 4; i ++) {

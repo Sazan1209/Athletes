@@ -45,7 +45,7 @@ cmake_ninja_workdir = /home/mikhail/homework/atp_project/implementation/cmake-bu
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/mikhail/homework/atp_project/implementation/cmake-build-debug && /snap/clion/180/bin/cmake/linux/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
+  COMMAND = cd /home/mikhail/homework/atp_project/implementation/cmake-build-debug && /snap/clion/184/bin/cmake/linux/bin/cmake -E echo No\ interactive\ CMake\ dialog\ available.
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -56,7 +56,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/mikhail/homework/atp_project/implementation/cmake-build-debug && /snap/clion/180/bin/cmake/linux/bin/cmake --regenerate-during-build -S/home/mikhail/homework/atp_project/implementation -B/home/mikhail/homework/atp_project/implementation/cmake-build-debug
+  COMMAND = cd /home/mikhail/homework/atp_project/implementation/cmake-build-debug && /snap/clion/184/bin/cmake/linux/bin/cmake --regenerate-during-build -S/home/mikhail/homework/atp_project/implementation -B/home/mikhail/homework/atp_project/implementation/cmake-build-debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -64,65 +64,152 @@ build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
 build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 # =============================================================================
-# Object build statements for EXECUTABLE target level1
+# Object build statements for EXECUTABLE target levelCreator
 
 
 #############################################
-# Order-only phony target for level1
+# Order-only phony target for levelCreator
 
-build cmake_object_order_depends_target_level1: phony || CMakeFiles/level1.dir
+build cmake_object_order_depends_target_levelCreator: phony || CMakeFiles/levelCreator.dir
 
-build CMakeFiles/level1.dir/main.cpp.o: CXX_COMPILER__level1_Debug /home/mikhail/homework/atp_project/implementation/main.cpp || cmake_object_order_depends_target_level1
-  DEP_FILE = CMakeFiles/level1.dir/main.cpp.o.d
+build CMakeFiles/levelCreator.dir/filesystem/level1.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/filesystem/level1.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/filesystem/level1.cpp.o.d
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/level1.dir
-  OBJECT_FILE_DIR = CMakeFiles/level1.dir
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/filesystem
 
-build CMakeFiles/level1.dir/gameplay/MapMaster.cpp.o: CXX_COMPILER__level1_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapMaster.cpp || cmake_object_order_depends_target_level1
-  DEP_FILE = CMakeFiles/level1.dir/gameplay/MapMaster.cpp.o.d
+build CMakeFiles/levelCreator.dir/filesystem/LevelCreator.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/filesystem/LevelCreator.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/filesystem/LevelCreator.cpp.o.d
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/level1.dir
-  OBJECT_FILE_DIR = CMakeFiles/level1.dir/gameplay
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/filesystem
 
-build CMakeFiles/level1.dir/gameplay/MapObject.cpp.o: CXX_COMPILER__level1_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapObject.cpp || cmake_object_order_depends_target_level1
-  DEP_FILE = CMakeFiles/level1.dir/gameplay/MapObject.cpp.o.d
+build CMakeFiles/levelCreator.dir/gameplay/MapMaster.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapMaster.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/gameplay/MapMaster.cpp.o.d
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/level1.dir
-  OBJECT_FILE_DIR = CMakeFiles/level1.dir/gameplay
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/gameplay
 
-build CMakeFiles/level1.dir/gameplay/GameMap.cpp.o: CXX_COMPILER__level1_Debug /home/mikhail/homework/atp_project/implementation/gameplay/GameMap.cpp || cmake_object_order_depends_target_level1
-  DEP_FILE = CMakeFiles/level1.dir/gameplay/GameMap.cpp.o.d
+build CMakeFiles/levelCreator.dir/gameplay/MapObject.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapObject.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/gameplay/MapObject.cpp.o.d
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/level1.dir
-  OBJECT_FILE_DIR = CMakeFiles/level1.dir/gameplay
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/gameplay
 
-build CMakeFiles/level1.dir/gameplay/Special.cpp.o: CXX_COMPILER__level1_Debug /home/mikhail/homework/atp_project/implementation/gameplay/Special.cpp || cmake_object_order_depends_target_level1
-  DEP_FILE = CMakeFiles/level1.dir/gameplay/Special.cpp.o.d
+build CMakeFiles/levelCreator.dir/gameplay/GameMap.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/gameplay/GameMap.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/gameplay/GameMap.cpp.o.d
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/level1.dir
-  OBJECT_FILE_DIR = CMakeFiles/level1.dir/gameplay
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/gameplay
+
+build CMakeFiles/levelCreator.dir/gameplay/Special.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/gameplay/Special.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/gameplay/Special.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/gameplay
+
+build CMakeFiles/levelCreator.dir/filesystem/LevelTechLoader.cpp.o: CXX_COMPILER__levelCreator_Debug /home/mikhail/homework/atp_project/implementation/filesystem/LevelTechLoader.cpp || cmake_object_order_depends_target_levelCreator
+  DEP_FILE = CMakeFiles/levelCreator.dir/filesystem/LevelTechLoader.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
+  OBJECT_FILE_DIR = CMakeFiles/levelCreator.dir/filesystem
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target level1
+# Link build statements for EXECUTABLE target levelCreator
 
 
 #############################################
-# Link the executable ../exe/level1
+# Link the executable ../exe/levelCreator
 
-build ../exe/level1: CXX_EXECUTABLE_LINKER__level1_Debug CMakeFiles/level1.dir/main.cpp.o CMakeFiles/level1.dir/gameplay/MapMaster.cpp.o CMakeFiles/level1.dir/gameplay/MapObject.cpp.o CMakeFiles/level1.dir/gameplay/GameMap.cpp.o CMakeFiles/level1.dir/gameplay/Special.cpp.o
+build ../exe/levelCreator: CXX_EXECUTABLE_LINKER__levelCreator_Debug CMakeFiles/levelCreator.dir/filesystem/level1.cpp.o CMakeFiles/levelCreator.dir/filesystem/LevelCreator.cpp.o CMakeFiles/levelCreator.dir/gameplay/MapMaster.cpp.o CMakeFiles/levelCreator.dir/gameplay/MapObject.cpp.o CMakeFiles/levelCreator.dir/gameplay/GameMap.cpp.o CMakeFiles/levelCreator.dir/gameplay/Special.cpp.o CMakeFiles/levelCreator.dir/filesystem/LevelTechLoader.cpp.o
   FLAGS = -g
-  LINK_FLAGS = -rdynamic
-  OBJECT_DIR = CMakeFiles/level1.dir
+  OBJECT_DIR = CMakeFiles/levelCreator.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = ../exe/level1
-  TARGET_PDB = level1.dbg
+  TARGET_FILE = ../exe/levelCreator
+  TARGET_PDB = levelCreator.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target athletes
+
+
+#############################################
+# Order-only phony target for athletes
+
+build cmake_object_order_depends_target_athletes: phony || CMakeFiles/athletes.dir
+
+build CMakeFiles/athletes.dir/main.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/main.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/main.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir
+
+build CMakeFiles/athletes.dir/gameplay/MapMaster.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapMaster.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/gameplay/MapMaster.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir/gameplay
+
+build CMakeFiles/athletes.dir/gameplay/MapObject.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/gameplay/MapObject.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/gameplay/MapObject.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir/gameplay
+
+build CMakeFiles/athletes.dir/gameplay/GameMap.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/gameplay/GameMap.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/gameplay/GameMap.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir/gameplay
+
+build CMakeFiles/athletes.dir/gameplay/Special.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/gameplay/Special.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/gameplay/Special.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir/gameplay
+
+build CMakeFiles/athletes.dir/filesystem/LevelTechLoader.cpp.o: CXX_COMPILER__athletes_Debug /home/mikhail/homework/atp_project/implementation/filesystem/LevelTechLoader.cpp || cmake_object_order_depends_target_athletes
+  DEP_FILE = CMakeFiles/athletes.dir/filesystem/LevelTechLoader.cpp.o.d
+  FLAGS = -g
+  INCLUDES = -I/home/mikhail/homework/atp_project/implementation/gameplay -I/home/mikhail/homework/atp_project/implementation/filesystem -I/home/mikhail/homework/atp_project/implementation
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  OBJECT_FILE_DIR = CMakeFiles/athletes.dir/filesystem
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target athletes
+
+
+#############################################
+# Link the executable ../exe/athletes
+
+build ../exe/athletes: CXX_EXECUTABLE_LINKER__athletes_Debug CMakeFiles/athletes.dir/main.cpp.o CMakeFiles/athletes.dir/gameplay/MapMaster.cpp.o CMakeFiles/athletes.dir/gameplay/MapObject.cpp.o CMakeFiles/athletes.dir/gameplay/GameMap.cpp.o CMakeFiles/athletes.dir/gameplay/Special.cpp.o CMakeFiles/athletes.dir/filesystem/LevelTechLoader.cpp.o
+  FLAGS = -g
+  OBJECT_DIR = CMakeFiles/athletes.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = ../exe/athletes
+  TARGET_PDB = athletes.dbg
 
 # =============================================================================
 # Target aliases.
 
-build level1: phony ../exe/level1
+build athletes: phony ../exe/athletes
+
+build levelCreator: phony ../exe/levelCreator
 
 # =============================================================================
 # Folder targets.
@@ -132,12 +219,7 @@ build level1: phony ../exe/level1
 #############################################
 # Folder: /home/mikhail/homework/atp_project/implementation/cmake-build-debug
 
-build all: phony ../exe/level1
-
-# =============================================================================
-# Unknown Build Time Dependencies.
-# Tell Ninja that they may appear as side effects of build rules
-# otherwise ordered by order-only dependencies.
+build all: phony ../exe/levelCreator ../exe/athletes
 
 # =============================================================================
 # Built-in targets
@@ -146,14 +228,14 @@ build all: phony ../exe/level1
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | ../CMakeLists.txt /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCXXInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCommonLanguageInclude.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeGenericSystem.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeInitializeConfigs.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeLanguageInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInitialize.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/CMakeCommonCompilerMacros.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-C.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-CXX.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-C.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-CXX.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.21.1/CMakeCCompiler.cmake CMakeFiles/3.21.1/CMakeCXXCompiler.cmake CMakeFiles/3.21.1/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | ../CMakeLists.txt /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCXXInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCommonLanguageInclude.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeGenericSystem.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeInitializeConfigs.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeLanguageInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInitialize.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/CMakeCommonCompilerMacros.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-C.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-CXX.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-C.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-CXX.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.21.1/CMakeCCompiler.cmake CMakeFiles/3.21.1/CMakeCXXCompiler.cmake CMakeFiles/3.21.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build ../CMakeLists.txt /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCXXInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCommonLanguageInclude.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeGenericSystem.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeInitializeConfigs.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeLanguageInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInformation.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInitialize.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/CMakeCommonCompilerMacros.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-C.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-CXX.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-C.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-CXX.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux.cmake /snap/clion/180/bin/cmake/linux/share/cmake-3.21/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.21.1/CMakeCCompiler.cmake CMakeFiles/3.21.1/CMakeCXXCompiler.cmake CMakeFiles/3.21.1/CMakeSystem.cmake: phony
+build ../CMakeLists.txt /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCXXInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeCommonLanguageInclude.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeGenericSystem.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeInitializeConfigs.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeLanguageInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInformation.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/CMakeSystemSpecificInitialize.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/CMakeCommonCompilerMacros.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-C.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU-CXX.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Compiler/GNU.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-C.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU-CXX.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux-GNU.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/Linux.cmake /snap/clion/184/bin/cmake/linux/share/cmake-3.21/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.21.1/CMakeCCompiler.cmake CMakeFiles/3.21.1/CMakeCXXCompiler.cmake CMakeFiles/3.21.1/CMakeSystem.cmake: phony
 
 
 #############################################

@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "/home/mikhail/homework/atp_project/implementation/exe/level1"
+			"path" : "/home/mikhail/homework/atp_project/implementation/exe/athletes"
 		}
 	],
 	"backtrace" : 1,
@@ -10,7 +10,8 @@
 	{
 		"commands" : 
 		[
-			"add_executable"
+			"add_executable",
+			"target_include_directories"
 		],
 		"files" : 
 		[
@@ -24,7 +25,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 3,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 19,
 				"parent" : 0
 			}
 		]
@@ -38,18 +45,34 @@
 					"fragment" : "-g"
 				}
 			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 2,
+					"path" : "/home/mikhail/homework/atp_project/implementation/gameplay"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/home/mikhail/homework/atp_project/implementation/filesystem"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/home/mikhail/homework/atp_project/implementation"
+				}
+			],
 			"language" : "CXX",
 			"sourceIndexes" : 
 			[
 				0,
+				1,
 				2,
+				3,
 				4,
-				6,
-				7
+				5
 			]
 		}
 	],
-	"id" : "level1::@6890427a1f51a3e7e1df",
+	"id" : "athletes::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -59,14 +82,14 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "-rdynamic",
+				"fragment" : "",
 				"role" : "flags"
 			}
 		],
 		"language" : "CXX"
 	},
-	"name" : "level1",
-	"nameOnDisk" : "level1",
+	"name" : "athletes",
+	"nameOnDisk" : "athletes",
 	"paths" : 
 	{
 		"build" : ".",
@@ -79,20 +102,11 @@
 			"sourceIndexes" : 
 			[
 				0,
-				2,
-				4,
-				6,
-				7
-			]
-		},
-		{
-			"name" : "Header Files",
-			"sourceIndexes" : 
-			[
 				1,
+				2,
 				3,
-				5,
-				8
+				4,
+				5
 			]
 		}
 	],
@@ -106,30 +120,15 @@
 		},
 		{
 			"backtrace" : 1,
-			"path" : "gameplay/MapMaster.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "gameplay/MapMaster.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
-			"path" : "gameplay/MapObject.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 1,
 			"compileGroupIndex" : 0,
 			"path" : "gameplay/MapObject.cpp",
 			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 1,
-			"path" : "gameplay/GameMap.h",
-			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 1,
@@ -145,8 +144,9 @@
 		},
 		{
 			"backtrace" : 1,
-			"path" : "enums.h",
-			"sourceGroupIndex" : 1
+			"compileGroupIndex" : 0,
+			"path" : "filesystem/LevelTechLoader.cpp",
+			"sourceGroupIndex" : 0
 		}
 	],
 	"type" : "EXECUTABLE"
