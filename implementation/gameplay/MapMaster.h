@@ -9,8 +9,6 @@
 #include <queue>
 #include "GameMap.h"
 
-using std::vector;
-
 class GameMap;
 class Special;
 
@@ -18,13 +16,16 @@ class MapMaster {
 
 private:
     int step[4];
-    const static size_t maxObjCount = 64;
-    std::queue<std::bitset<maxObjCount>> toUpdate;
-    vector<Special *> specList;
+    const static size_t maxObjCount = 32;
+    std::vector<int> objIds;
+    std::vector<Special *> specList;
 
-    bool checkSpecial();
-    void checkUpdates(std::bitset<maxObjCount> &checkFall);
-    bool moveObj(int id, int dir, std::bitset<maxObjCount> &currMove);
+    bool check_special();
+    bool move_obj(int id, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable, std::bitset<maxObjCount> &stuck);
+    bool move_simple(MapObject &curr, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable,
+                     std::bitset<maxObjCount> &stuck);
+    bool move_ath(MapObject &curr, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable,
+                  std::bitset<maxObjCount> &stuck);
 public:
     bool didWin = false; //todo remove this
     GameMap m; //todo move m back to private
@@ -32,10 +33,9 @@ public:
     MapMaster(size_t n, size_t m);
     ~MapMaster();
 
-    void move(const vector<int> &athleteId, int dir);
-    void update(int id);
-    void placeObj(MapObject *curr, size_t coord);
-    void placeSpec(Special *curr);
+    void move(const std::vector<int> &athleteId, int dir);
+    void place_obj(MapObject *curr, size_t coord);
+    void place_spec(Special *curr);
 };
 
 

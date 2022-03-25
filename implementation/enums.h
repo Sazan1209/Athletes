@@ -8,7 +8,6 @@
 
 
 enum moveType{
-    ATHLETE_UP,
     ATHLETE_DOWN,
     SIMPLE,
     NONE,

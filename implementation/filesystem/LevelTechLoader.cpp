@@ -28,16 +28,16 @@ MapMaster *LevelTechLoader::load_level(const char *fileName) {
             default: break;
         }
         if (obj != nullptr)
-            mapMaster->placeObj(obj, obj -> coord);
+            mapMaster->place_obj(obj, obj -> coord);
         if (spec != nullptr)
-            mapMaster->placeSpec(spec);
+            mapMaster->place_spec(spec);
     }
     file.close();
     return mapMaster;
 }
 
 int LevelTechLoader::read(std::istream &file) {
-    char inp[4];
+    char inp[4] = "";
     file.read(inp, 4);
     return *reinterpret_cast<int *>(inp);
 }
