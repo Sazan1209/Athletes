@@ -2,11 +2,16 @@
 // Created by mikhail on 12.03.2022.
 //
 
-#include "enums.h"
 #include "MapMaster.h"
 #include "MapObject.h"
 #include "Special.h"
 #include <bitset>
+#include "enums.h"
+#include "GraphicLogic.h"
+
+using namespace dirEnum;
+using namespace moveTypeEnum;
+using namespace specialTypeEnum;
 using std::bitset;
 using std::vector;
 
@@ -23,12 +28,10 @@ void MapMaster::move(const vector<int> &ids, int dir) {
         }
     }
     for (auto currId : moved){
-        MapObject &obj = m.getById(currId);
-        size_t newCoord = obj.coord + step[dir];
-        obj.displace(m);
-        obj.place(m, newCoord);
-        //todo send messages to graphic module
+        gameMap.move(currId, dir);
+        graphicLogic->add_event({commTypeEnum::MOVE_UP_EVENT + dir, {currId, currTurn}});
     }
+    currTurn ++;
     if (!moved.empty()){
         check_special();
         move(objIds, DOWN);
@@ -39,8 +42,8 @@ void MapMaster::move(const vector<int> &ids, int dir) {
 bool MapMaster::move_obj(int id, int dir, vector<int> &moved, bitset<maxObjCount> &movable, bitset<maxObjCount> &stuck) {
     if (movable[id]) return true;
     if (stuck[id]) return false;
-    MapObject &curr = m.getById(id);
-    int type = curr.dirMoveType[dir];
+    MapObject &curr = gameMap.getById(id);
+    int type = curr.getDirMoveType(dir);
     switch (type) {
         case EMPTY: return movable[id] = true; //returns true and sets movable[id] as true
         case NONE: return !(stuck[id] = true); // returns false and sets stuck[id] as true
@@ -54,8 +57,9 @@ bool MapMaster::move_simple(MapObject &curr, int dir, vector<int> &moved, bitset
                             bitset<maxObjCount> &stuck) {
     movable[curr.id] = true;
     moved.push_back(curr.id);
-    for (auto offset : curr.dirOffsets[dir]){
-        if (!move_obj(m.getId(curr.coord + offset), dir, moved, movable, stuck)){
+    size_t currCoord = gameMap.getCoord(curr.id);
+    for (auto offset : curr.getDirOffsets(dir)){
+        if (!move_obj(gameMap.getId(currCoord + offset), dir, moved, movable, stuck)){
             stuck[curr.id] = true;
             return false;
         }
@@ -68,55 +72,54 @@ bool MapMaster::move_ath(MapObject &curr, int dir, vector<int> &moved, bitset<ma
     //should probably raise some kind of error if dir != DOWN
     movable[curr.id] = true;
     moved.push_back(curr.id);
-    if (!move_obj(m.getId(curr.coord + step[DOWN]), dir, moved, movable, stuck)){
+    size_t currCoord = gameMap.getCoord(curr.id);
+    const int *step = gameMap.step;
+    if (!move_obj(gameMap.getId(currCoord + step[DOWN]), dir, moved, movable, stuck)){
         stuck[curr.id] = true;
         return false;
     }
     vector<int> temp_moved;
     bitset<maxObjCount> temp_movable(movable);
-    if (move_obj(m.getId(curr.coord + step[DOWN] + step[RIGHT]), dir, temp_moved, temp_movable, stuck)){
+    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[RIGHT]), dir, temp_moved, temp_movable, stuck)){
         moved.insert(moved.end(), temp_moved.begin(), temp_moved.end());
         movable |= temp_movable;
         return true;
     }
-    if (move_obj(m.getId(curr.coord + step[DOWN] + step[LEFT]), dir, moved, movable, stuck)){
+    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[LEFT]), dir, moved, movable, stuck)){
         return true;
     }
     stuck[curr.id] = true;
     return false;
 }
 
-bool MapMaster::check_special() {
-    bool checkUpdates = false;
+void MapMaster::check_special() {
     for (Special *obj : specList){
-        if (obj -> checkIfRun(m)){
-            switch (obj -> specialType) {
+        if (obj -> checkIfRun(gameMap)){
+            switch (obj->getSpecialType()) {
                 case FLAG:{
-                    //todo send message to graphic module
-                    didWin = true;
+                    graphicLogic->add_event({commTypeEnum::WIN, {}});
                 }
             }
-            //todo implement actions based on specialType
         }
     }
-    return checkUpdates;
 }
 
 void MapMaster::place_obj(MapObject *curr, size_t coord) {
-    m.place(curr, coord);
+    gameMap.place(curr, coord);
     objIds.push_back(curr->id);
 }
 
 void MapMaster::place_spec(Special *curr) {specList.push_back(curr);}
 
-MapMaster::~MapMaster() {
-    for (auto curr : specList){
-        delete curr;
-    }
+void MapMaster::set_graphic_logic(GraphicLogic *gcLogic) {
+    graphicLogic = gcLogic;
 }
 
-MapMaster::MapMaster(size_t n, size_t m) : m(n, m),
-                                           step{-static_cast<int>(m), 1, static_cast<int>(m), -1 }{ }
+MapMaster::MapMaster(int n, int m) : gameMap(n, m){
+
+}
+
+
 
 
 
