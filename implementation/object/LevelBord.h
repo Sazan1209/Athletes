@@ -27,7 +27,8 @@ public:
         O_TILE,
         I_TILE,
         L_TILE = 6,
-        C_TILE = 10
+        II_TILE = 10,
+        C_TILE = 12
     };
 private:
     std::vector<sf::Sprite> sprites;

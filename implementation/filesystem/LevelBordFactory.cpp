@@ -35,13 +35,13 @@ LevelBord *LevelBordFactory::make_level(const std::vector<std::tuple<int, int, i
     return levelBord;
 }
 
-LevelBordFactory::LevelBordFactory(int mapWidth, int mapHeight, Storage *storage) : mapWidth(mapWidth), mapHeight(mapHeight), storage(storage), tileSet(14){
-    auto text = new std::vector<sf::Texture>(14);
-    for (int i = 0; i <  14; i ++){
+LevelBordFactory::LevelBordFactory(int mapWidth, int mapHeight, Storage *storage) : mapWidth(mapWidth), mapHeight(mapHeight), storage(storage), tileSet(16){
+    auto text = new std::vector<sf::Texture>(16);
+    for (int i = 0; i < 16; i ++){
         (*text)[i].loadFromFile("../files/LevelBord.png", sf::Rect<int>(i * tileWidth, 0, tileWidth, tileHeight));
     }
     storage->add_tileSet(text, L_BORD_TILE_SET);
-    for (int i = 0; i <  14; i ++){
+    for (int i = 0; i < 16; i ++){
         tileSet[i].setTexture((*text)[i]);
     }
 }

@@ -6,6 +6,7 @@
 #include "filesEnum.h"
 #include "vector"
 #include "tuple"
+#include "LevelBord.h"
 
 LevelCreator::LevelCreator(const char *fileName, int n, int m) :
 level(fileName, std::ios::binary | std::ios::out | std::ios::trunc), m(m), n(n) { }
@@ -41,8 +42,8 @@ void LevelCreator::write_level_bord(const char *bord) {
 
 
 int LevelCreator::tile(int coord, const char *bord) {
-    /*bool up = (bord[coord - m] == 'b'), ri = bord[coord + 1]  == 'b',
-    dow = bord[coord + m]  == 'b', le = bord[coord - 1] == 'b';
+    bool up = (bord[coord - m] == 'B'), ri = bord[coord + 1]  == 'B',
+    dow = bord[coord + m]  == 'B', le = bord[coord - 1] == 'B';
     int sum = up + ri + dow + le;
     if (sum == 0){
         return LevelBord::tileNames::O_TILE;
@@ -51,11 +52,26 @@ int LevelCreator::tile(int coord, const char *bord) {
         return LevelBord::tileNames::B_TILE;
     }
     if (sum == 3){
-        return LevelBord::tileNames::I_TILE + up * 1 + ri * 2 + dow * 3;
+        return LevelBord::tileNames::I_TILE + !up * 1 + !ri * 2 + !dow * 3;
     }
     if (sum == 2){
-
-    }*/
+        if (up & dow){
+            return LevelBord::tileNames::II_TILE;
+        } else if (ri & le){
+            return LevelBord::tileNames::II_TILE + 1;
+        } else if (up & ri){
+            return LevelBord::tileNames::L_TILE;
+        } else if (ri & dow){
+            return LevelBord::tileNames::L_TILE + 1;
+        } else if (dow & le){
+            return LevelBord::tileNames::L_TILE + 2;
+        } else if (le & up){
+            return LevelBord::tileNames::L_TILE + 3;
+        }
+    }
+    if (sum == 1){
+        return LevelBord::tileNames::C_TILE + dow + le * 2 + up * 3;
+    }
     return 1;
 }
 

@@ -17,8 +17,8 @@ int main() {
              ".BBBBBBBBB."
              "...........";
     levelCreator.write_level_bord(lBord);
+    levelCreator.write_flag(5, 4 & 8, 9, 3);
     levelCreator.write_ath(2, 2, 1);
     levelCreator.write_ath(3, 2, 4);
     levelCreator.write_block(4, 3, 1);
-    levelCreator.write_flag(5, 4 & 8, 9, 3);
 }
