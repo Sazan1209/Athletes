@@ -6,12 +6,14 @@
 #define ATHLETES_GAMEMAP_H
 
 #include <unordered_map>
-#include <cstdlib>
+#include <vector>
+
 
 class MapObject;
 
 class GameMap {
 public:
+    const int step[4];
     // Sets the grid cell with coordinate coord with id
     // Does not check for out of bound errors
     void set(size_t coord, int id);
@@ -23,13 +25,15 @@ public:
     //Places an object on map with coordinate coord
     //Cannot be called more than once per object
     void place(MapObject *curr, size_t coord);
-    GameMap(size_t n, size_t m);
+    void move(int id, int dir);
+    void move(const std::vector<int> &ids, int dir);
+    size_t getCoord(int id);
+    GameMap(int n, int m);
     ~GameMap();
 
 private:
-    const size_t n, m;
     int* grid;
-    std::unordered_map<int, MapObject *> objList;
+    std::unordered_map<int, std::pair<MapObject *, unsigned>> objList;
 };
 
 

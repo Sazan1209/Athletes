@@ -2,156 +2,124 @@
 // Created by mikhail on 12.03.2022.
 //
 
-#include "enums.h"
 #include "MapMaster.h"
 #include "MapObject.h"
 #include "Special.h"
 #include <bitset>
+#include "enums.h"
+#include "GraphicLogic.h"
 
-void MapMaster::move(const vector<int> &athleteId, int dir) {
-    std::bitset<maxObjCount> isMoved = {};
-    std::bitset<maxObjCount> checkFall = {};
+using namespace dirEnum;
+using namespace moveTypeEnum;
+using namespace specialTypeEnum;
+using std::bitset;
+using std::vector;
 
-    //Check which objects have to be moved
-    for (int currId : athleteId){
-        std::bitset<maxObjCount> currMove = isMoved;
-        if (moveObj(currId, dir,  currMove) )
-            isMoved |= currMove;
-    }
-
-    for (int currId = 0; currId < maxObjCount; currId ++){
-        if (!isMoved[currId]) continue;
-        MapObject& curr = m.getById(currId);
-        checkFall[currId] = true;
-        for (int offset : curr.dirOffsets[UP])
-            checkFall[m.getId(curr.coord + offset)] = true;
-        curr.displace(m);
-        curr.place(m, curr.coord + step[dir]);
-        //todo send updates to graphic module
-    }
-
-    if (checkSpecial())
-        checkUpdates(checkFall);
-
-    while (checkFall.any()){
-        isMoved.reset();
-        std::bitset<maxObjCount> newCheckFall = {};
-        for(int currId = 0; currId < maxObjCount; currId ++){
-            if (!checkFall[currId]) continue;
-            std::bitset<maxObjCount> currMove = isMoved;
-            if (moveObj(currId, DOWN,  currMove) )
-                isMoved |= currMove;
+void MapMaster::move(const vector<int> &ids, int dir) {
+    vector<int> moved;
+    std::bitset<maxObjCount> movable = {};
+    std::bitset<maxObjCount> stuck = {};
+    for (auto currId : ids){
+        bitset<maxObjCount> temp_movable(movable);
+        vector<int> temp_moved = {};
+        if (move_obj(currId, dir, temp_moved, temp_movable, stuck) ){
+            moved.insert(moved.end(), temp_moved.begin(), temp_moved.end());
+            movable |= temp_movable;
         }
-
-        for (int currId = 0; currId < maxObjCount; currId ++){
-            if (!isMoved[currId]) continue;
-            MapObject& curr = m.getById(currId);
-            newCheckFall[currId] = true;
-            for (int offset : curr.dirOffsets[UP])
-                newCheckFall[m.getId(curr.coord + offset)] = true;
-            curr.displace(m);
-            curr.place(m, curr.coord + step[DOWN]);
-            //todo send updates to graphic module
-        }
-
-        if (checkSpecial())
-            checkUpdates(newCheckFall);
-
-        checkFall = newCheckFall;
+    }
+    for (auto currId : moved){
+        gameMap.move(currId, dir);
+        graphicLogic->add_event({commTypeEnum::MOVE_UP_EVENT + dir, {currId, currTurn}});
+    }
+    currTurn ++;
+    if (!moved.empty()){
+        check_special();
+        move(objIds, DOWN);
     }
 }
 
 
-bool MapMaster::moveObj(int id, int dir, std::bitset<maxObjCount> &currMove) {
-    MapObject &curr = m.getById(id);
-    if (currMove[curr.id]) return true;
-    switch (curr.dirMoveType[dir]) {
-        case EMPTY:
-            return true;
-        case NONE:
+bool MapMaster::move_obj(int id, int dir, vector<int> &moved, bitset<maxObjCount> &movable, bitset<maxObjCount> &stuck) {
+    if (movable[id]) return true;
+    if (stuck[id]) return false;
+    MapObject &curr = gameMap.getById(id);
+    int type = curr.getDirMoveType(dir);
+    switch (type) {
+        case EMPTY: return movable[id] = true; //returns true and sets movable[id] as true
+        case NONE: return !(stuck[id] = true); // returns false and sets stuck[id] as true
+        case SIMPLE: return move_simple(curr, dir, moved, movable, stuck);
+        case ATHLETE_DOWN: return move_ath(curr, dir, moved, movable, stuck);
+        default: return false; //ideally this should raise some kind of error
+    }
+}
+
+bool MapMaster::move_simple(MapObject &curr, int dir, vector<int> &moved, bitset<maxObjCount> &movable,
+                            bitset<maxObjCount> &stuck) {
+    movable[curr.id] = true;
+    moved.push_back(curr.id);
+    size_t currCoord = gameMap.getCoord(curr.id);
+    for (auto offset : curr.getDirOffsets(dir)){
+        if (!move_obj(gameMap.getId(currCoord + offset), dir, moved, movable, stuck)){
+            stuck[curr.id] = true;
             return false;
-        case SIMPLE: {
-            currMove[id] = true;
-            bool res = true;
-            for (int offset: curr.dirOffsets[dir]) {
-                int nextId = m.getId(curr.coord + offset);
-                if ( !(res &= moveObj(nextId, dir, currMove)) ){} break; // If !res break
-            }
-            return res;
-        }
-        case ATHLETE_UP: {
-            if  (currMove[m.getId(curr.coord + step[DOWN])] ||    //If the object below is moving up or there
-                (m.getByCoord(curr.coord + step[RIGHT]).dirMoveType[dir] != EMPTY &&    //are non-void objects left and right
-                 m.getByCoord(curr.coord + step[LEFT] ).dirMoveType[dir] != EMPTY) ){
-                currMove[curr.id] = true;
-                return moveObj(m.getId(curr.coord + step[UP]), dir, currMove);
-            }
-            else return false;
-        }
-        case ATHLETE_DOWN:{
-            currMove[curr.id] = true;
-            if (!moveObj((m.getId(curr.coord + step[DOWN])), dir, currMove))
-                return false;
-            if (m.getByCoord(curr.coord + step[RIGHT] + step[DOWN]).dirMoveType[dir] != EMPTY &&
-                m.getByCoord(curr.coord + step[LEFT] + step[DOWN]).dirMoveType[dir] != EMPTY){
-                std::bitset<maxObjCount> temp = currMove;
-                if (moveObj((m.getId(curr.coord + step[RIGHT] + step[DOWN])), dir, temp)){
-                    currMove |= temp;
-                    return true;
-                } else if (moveObj((m.getId(curr.coord + step[LEFT] + step[DOWN])), dir, currMove)){
-                    return true;
-                } else{
-                    return false;
-                }
-            }
-            return true;
         }
     }
+    return true;
+}
+
+bool MapMaster::move_ath(MapObject &curr, int dir, vector<int> &moved, bitset<maxObjCount> &movable,
+                         bitset<maxObjCount> &stuck) {
+    //should probably raise some kind of error if dir != DOWN
+    movable[curr.id] = true;
+    moved.push_back(curr.id);
+    size_t currCoord = gameMap.getCoord(curr.id);
+    const int *step = gameMap.step;
+    if (!move_obj(gameMap.getId(currCoord + step[DOWN]), dir, moved, movable, stuck)){
+        stuck[curr.id] = true;
+        return false;
+    }
+    vector<int> temp_moved;
+    bitset<maxObjCount> temp_movable(movable);
+    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[RIGHT]), dir, temp_moved, temp_movable, stuck)){
+        moved.insert(moved.end(), temp_moved.begin(), temp_moved.end());
+        movable |= temp_movable;
+        return true;
+    }
+    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[LEFT]), dir, moved, movable, stuck)){
+        return true;
+    }
+    stuck[curr.id] = true;
     return false;
 }
 
-MapMaster::MapMaster(size_t n, size_t m) : m(n, m),
-step{-static_cast<int>(m), 1, static_cast<int>(m), -1 },
-toUpdate(){ }
-
-bool MapMaster::checkSpecial() {
-    bool checkUpdates = false;
+void MapMaster::check_special() {
     for (Special *obj : specList){
-        if (obj -> checkIfRun(m)){
-            switch (obj -> specialType) {
+        if (obj -> checkIfRun(gameMap)){
+            switch (obj->getSpecialType()) {
                 case FLAG:{
-                    //todo send message to graphic module
-                    didWin = true;
+                    graphicLogic->add_event({commTypeEnum::WIN, {}});
                 }
             }
-            //todo implement actions based on specialType
         }
     }
-    return checkUpdates;
 }
 
-void MapMaster::checkUpdates(std::bitset<maxObjCount> &checkFall) {
-    while (!toUpdate.empty()) {
-        checkFall |= toUpdate.front();
-        toUpdate.pop();
-    }
+void MapMaster::place_obj(MapObject *curr, size_t coord) {
+    gameMap.place(curr, coord);
+    objIds.push_back(curr->id);
 }
 
-void MapMaster::update(int id) {
-    std::bitset<maxObjCount> checkFall = {};
-    MapObject &curr = m.getById(id);
-    for(int offset : curr.dirOffsets[UP])
-        checkFall[m.getId(curr.coord + offset)] = true;
-    toUpdate.push(checkFall);
+void MapMaster::place_spec(Special *curr) {specList.push_back(curr);}
+
+void MapMaster::set_graphic_logic(GraphicLogic *gcLogic) {
+    graphicLogic = gcLogic;
 }
 
-void MapMaster::placeObj(MapObject *curr, size_t coord) { m.place(curr, coord); }
+MapMaster::MapMaster(int n, int m) : gameMap(n, m){
 
-void MapMaster::placeSpec(Special *curr) {specList.push_back(curr);}
-
-MapMaster::~MapMaster() {
-    for (auto curr : specList){
-        delete curr;
-    }
 }
+
+
+
+
 
