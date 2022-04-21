@@ -16,7 +16,9 @@ Flag *FlagFactory::make_flag(int id, int selectable, int x, int y) {
     auto flag = new Flag(id);
     flag->coord = y * mapWidth + x;
     flag->body = {body};
-    flag->body.move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)));
+    flag->body.move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)) + graphicOffset);
+    flag->victoryScreen = victoryScreen;
+    flag->victoryScreen.move(static_cast<Vector2f>(Vector2i((windowWidth - 126) / 2, (windowHeight - 90) / 2)));
     flag->selectable = selectable;
     storage->add_object(flag);
     storage->add_special(flag);
@@ -25,9 +27,12 @@ Flag *FlagFactory::make_flag(int id, int selectable, int x, int y) {
     return flag;
 }
 
-FlagFactory::FlagFactory(int mapWidth, Storage *storage) : mapWidth(mapWidth), storage(storage) {
-    auto text = new std::vector<Texture>(1);
+FlagFactory::FlagFactory(int mapWidth, Storage *storage, sf::Vector2f graphicOffset) :
+mapWidth(mapWidth), storage(storage), graphicOffset(graphicOffset){
+    auto text = new std::vector<Texture>(2);
     (*text)[0].loadFromFile("../files/flag.png");
+    (*text)[1].loadFromFile("../files/victory.png");
     storage->add_tileSet(text, FLAG_TILE);
     body.setTexture((*text)[0]);
+    victoryScreen.setTexture((*text)[1]);
 }

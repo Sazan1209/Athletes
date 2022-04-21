@@ -15,15 +15,15 @@ using namespace sf;
 
 Athlete *AthFactory::make_athlete(int id, int x, int y) {
     auto ath = new Athlete(id);
-    sf::Vector2i graphCoord(x * tileWidth, y * tileHeight);
-
+    sf::Vector2i temp(x * tileWidth, y * tileHeight);
+    sf::Vector2f graphCoord = static_cast<Vector2f>(temp) + graphicOffset;
     ath->sprites = {tileSet[BODY_TILE], tileSet[L_LOWERED], tileSet[R_LOWERED], tileSet[STILL]};
 
-    ath->sprites[BODY].move(static_cast<Vector2f>(graphCoord + Vector2i(tileWidth / 3, 0)));
-    ath->sprites[L_HAND].move(static_cast<Vector2f>(graphCoord));
-    ath->sprites[R_HAND].move(static_cast<Vector2f>(graphCoord + Vector2i(tileWidth / 3 * 2, 0)));
-    ath->sprites[LEGS].move(static_cast<Vector2f>(graphCoord + Vector2i(0, tileHeight / 3 * 2)));
-    ath->graphCoord = static_cast<Vector2f>(graphCoord);
+    ath->sprites[BODY].move(graphCoord + static_cast<Vector2f>(Vector2i(tileWidth / 3, 0)));
+    ath->sprites[L_HAND].move(graphCoord);
+    ath->sprites[R_HAND].move(graphCoord + static_cast<Vector2f>(Vector2i(tileWidth / 3 * 2, 0)));
+    ath->sprites[LEGS].move(graphCoord + static_cast<Vector2f>(Vector2i(0, tileHeight / 3 * 2)));
+    ath->graphCoord = graphCoord;
 
     storage->add_object(ath);
     storage->add_anim_obj(ath);
@@ -33,8 +33,8 @@ Athlete *AthFactory::make_athlete(int id, int x, int y) {
     return ath;
 }
 
-AthFactory::AthFactory(int mapWidth, Storage *storage):
-mapWidth(mapWidth), storage(storage), tileSet(9){
+AthFactory::AthFactory(int mapWidth, Storage *storage, sf::Vector2f graphicOffset):
+mapWidth(mapWidth), storage(storage), tileSet(9), graphicOffset(graphicOffset){
     auto textures = new std::vector<Texture>(9);
     const char file[] = "../files/athlete.png";
     (*textures)[STILL].loadFromFile(file, Rect<int>(0, 20, 27, 18));

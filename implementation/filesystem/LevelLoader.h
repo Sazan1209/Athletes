@@ -19,6 +19,7 @@ public:
 private:
     std::ifstream file;
     int read();
+    sf::Vector2f graphicOffset;
     void init_level(int n, int m, sf::RenderWindow *window, Control *control, Storage *storage);
 };
 #endif //ATHLETES_LEVELLOADER_H

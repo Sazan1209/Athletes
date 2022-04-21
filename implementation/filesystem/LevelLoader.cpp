@@ -18,6 +18,7 @@
 #include "Storage.h"
 
 using namespace entityTypeEnum;
+using namespace Globals;
 
 void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *control, Storage *storage) {
     std::string fileName = "../files/Level" + std::to_string(level) + ".bin";
@@ -26,10 +27,10 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
 
     init_level(n, m, window, control, storage);
 
-    FlagFactory flagFactory(m, storage);
-    LevelBordFactory levelBordFactory(m, n,  storage);
-    BlockFactory blockFactory(m, storage);
-    AthFactory athFactory(m, storage);
+    FlagFactory flagFactory(m, storage, graphicOffset);
+    LevelBordFactory levelBordFactory(m, n,  storage, graphicOffset);
+    BlockFactory blockFactory(m, storage, graphicOffset);
+    AthFactory athFactory(m, storage, graphicOffset);
 
     while (!file.eof()){
         int type = read();
@@ -71,6 +72,9 @@ int LevelLoader::read() {
 }
 
 void LevelLoader::init_level(int n, int m, sf::RenderWindow *window, Control *control, Storage *storage) {
+    sf::Vector2i temp = sf::Vector2i((windowWidth - (m - 2) * tileWidth) / 2, (windowHeight - (n - 2) * tileHeight) / 2);
+    temp.y = windowHeight / 2 - temp.y;
+    graphicOffset = static_cast<sf::Vector2f>(temp);
     auto graphicLogic = new GraphicLogic;
     auto mapMaster = new MapMaster(n, m);
     auto animationSetter = new AnimationSetter(n, m);
