@@ -13,9 +13,9 @@ using namespace entityTypeEnum;
 using namespace sf;
 
 Block *BlockFactory::make_block(int id, int x, int y) {
-    auto block = new Block(id, mapWidth);
+    auto block = new Block(id);
     block->body = {body};
-    block->body[0].move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)));
+    block->body.move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)));
     storage->add_object(block);
     storage->add_anim_obj(block);
     storage->add_map_obj(block, y * mapWidth + x);

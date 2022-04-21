@@ -5,14 +5,10 @@
 #include "Empty.h"
 #include "enums.h"
 
-using namespace moveTypeEnum;
-
 Empty::Empty() : Object(0) { }
 
-void Empty::place(GameMap &m, size_t coord) { }
+void Empty::place(GameMap &m, int coord) { }
 
-void Empty::displace(GameMap &m, size_t coord) { }
+void Empty::displace(GameMap &m, int coord) { }
 
-std::vector<int> Empty::getDirOffsets(int dir) { return {}; }
-
-int Empty::getDirMoveType(int dir) { return EMPTY; }
+bool Empty::move(MapMaster &master, MoveState &state, int dir) { return true; }

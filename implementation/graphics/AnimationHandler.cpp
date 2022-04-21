@@ -11,13 +11,13 @@ void AnimationHandler::animate(int minFrames) {
     do{
         if (timer.getElapsedTime() >= frameLen){
             for (auto curr : objList){
-                curr->nextAnimationFrame();
+                curr->next_animation_frame();
             }
             minFrames --;
             timer.restart();
         }
         renderer->render();
-    } while (minFrames);
+    } while (minFrames > 0);
 }
 
 void AnimationHandler::set_links(Renderer *rend) {

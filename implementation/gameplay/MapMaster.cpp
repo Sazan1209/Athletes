@@ -8,118 +8,73 @@
 #include <bitset>
 #include "enums.h"
 #include "GraphicLogic.h"
+#include "Control.h"
+#include "MoveState.h"
 
 using namespace dirEnum;
-using namespace moveTypeEnum;
-using namespace specialTypeEnum;
 using std::bitset;
 using std::vector;
 
 void MapMaster::move(const vector<int> &ids, int dir) {
-    vector<int> moved;
-    std::bitset<maxObjCount> movable = {};
-    std::bitset<maxObjCount> stuck = {};
-    for (auto currId : ids){
-        bitset<maxObjCount> temp_movable(movable);
-        vector<int> temp_moved = {};
-        if (move_obj(currId, dir, temp_moved, temp_movable, stuck) ){
-            moved.insert(moved.end(), temp_moved.begin(), temp_moved.end());
-            movable |= temp_movable;
-        }
+    MoveState state;
+    for (auto currId: ids) {
+        state.save();
+        if (getById(currId).move(*this, state, dir))
+            state.merge();
+        else
+            state.discard();
     }
-    for (auto currId : moved){
-        gameMap.move(currId, dir);
-        graphicLogic->add_event({commTypeEnum::MOVE_UP_EVENT + dir, {currId, currTurn}});
-    }
-    currTurn ++;
-    if (!moved.empty()){
-        check_special();
-        move(objIds, DOWN);
-    }
-}
 
-
-bool MapMaster::move_obj(int id, int dir, vector<int> &moved, bitset<maxObjCount> &movable, bitset<maxObjCount> &stuck) {
-    if (movable[id]) return true;
-    if (stuck[id]) return false;
-    MapObject &curr = gameMap.getById(id);
-    int type = curr.getDirMoveType(dir);
-    switch (type) {
-        case EMPTY: return movable[id] = true; //returns true and sets movable[id] as true
-        case NONE: return !(stuck[id] = true); // returns false and sets stuck[id] as true
-        case SIMPLE: return move_simple(curr, dir, moved, movable, stuck);
-        case ATHLETE_DOWN: return move_ath(curr, dir, moved, movable, stuck);
-        default: return false; //ideally this should raise some kind of error
+    auto &moveIds = state.getIds();
+    if (moveIds.empty())
+        return;
+    for (auto currId: moveIds) {
+        change_coord(currId, step[dir]);
     }
-}
-
-bool MapMaster::move_simple(MapObject &curr, int dir, vector<int> &moved, bitset<maxObjCount> &movable,
-                            bitset<maxObjCount> &stuck) {
-    movable[curr.id] = true;
-    moved.push_back(curr.id);
-    size_t currCoord = gameMap.getCoord(curr.id);
-    for (auto offset : curr.getDirOffsets(dir)){
-        if (!move_obj(gameMap.getId(currCoord + offset), dir, moved, movable, stuck)){
-            stuck[curr.id] = true;
-            return false;
-        }
-    }
-    return true;
-}
-
-bool MapMaster::move_ath(MapObject &curr, int dir, vector<int> &moved, bitset<maxObjCount> &movable,
-                         bitset<maxObjCount> &stuck) {
-    //should probably raise some kind of error if dir != DOWN
-    movable[curr.id] = true;
-    moved.push_back(curr.id);
-    size_t currCoord = gameMap.getCoord(curr.id);
-    const int *step = gameMap.step;
-    if (!move_obj(gameMap.getId(currCoord + step[DOWN]), dir, moved, movable, stuck)){
-        stuck[curr.id] = true;
-        return false;
-    }
-    vector<int> temp_moved;
-    bitset<maxObjCount> temp_movable(movable);
-    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[RIGHT]), dir, temp_moved, temp_movable, stuck)){
-        moved.insert(moved.end(), temp_moved.begin(), temp_moved.end());
-        movable |= temp_movable;
-        return true;
-    }
-    if (move_obj(gameMap.getId(currCoord + step[DOWN] + step[LEFT]), dir, moved, movable, stuck)){
-        return true;
-    }
-    stuck[curr.id] = true;
-    return false;
+    Message message{commTypeEnum::MOVE_EVENT, {dir}};
+    message.data.insert(message.data.end(), moveIds.begin(), moveIds.end());
+    send_message(message);
+    check_special();
+    if (didWin)
+        return;
+    move(objIds, DOWN);
 }
 
 void MapMaster::check_special() {
+    Message message({commTypeEnum::SPECIAL_EVENT, {}});
     for (Special *obj : specList){
-        if (obj -> checkIfRun(gameMap)){
-            switch (obj->getSpecialType()) {
-                case FLAG:{
-                    graphicLogic->add_event({commTypeEnum::WIN, {}});
-                }
-            }
+        if (obj->specialAct(*this)){
+            message.data.push_back(obj->id);
         }
+        if (didWin)
+            return;
+    }
+    if (!message.data.empty()) {
+        send_message(message);
     }
 }
 
-void MapMaster::place_obj(MapObject *curr, size_t coord) {
-    gameMap.place(curr, coord);
+void MapMaster::place_obj(MapObject *curr, int coord) {
+    place(curr, coord);
     objIds.push_back(curr->id);
 }
 
 void MapMaster::place_spec(Special *curr) {specList.push_back(curr);}
 
-void MapMaster::set_graphic_logic(GraphicLogic *gcLogic) {
+void MapMaster::set_links(GraphicLogic *gcLogic, Control *contr){
     graphicLogic = gcLogic;
+    control = contr;
 }
 
-MapMaster::MapMaster(int n, int m) : gameMap(n, m){
+MapMaster::MapMaster(int n, int m) : GameMap(n, m){ }
 
+void MapMaster::send_message(const Message &message) {
+    graphicLogic->add_event(message);
 }
 
-
-
-
-
+void MapMaster::win(int flagId) {
+    send_message({commTypeEnum::SPECIAL_EVENT, {flagId}});
+    send_message({commTypeEnum::WIN, {}});
+    control->add_message({commTypeEnum::WIN, {}});
+    didWin = true;
+}

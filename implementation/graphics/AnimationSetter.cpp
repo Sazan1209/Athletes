@@ -10,28 +10,18 @@
 using namespace commTypeEnum;
 using namespace dirEnum;
 
-void AnimationSetter::set_animation(const std::pair<int, std::vector<int>> &event) {
-    int eventType = event.first;
-    if (eventType == MOVE_UP_EVENT) set_move_animation(UP, event.second);
-    else if (eventType == MOVE_RI_EVENT) set_move_animation(RIGHT, event.second);
-    else if (eventType == MOVE_DO_EVENT) set_move_animation(DOWN, event.second);
-    else if (eventType == MOVE_LE_EVENT) set_move_animation(LEFT, event.second);
-    //else if (eventType == SPECIAL_EVENT) set_special_animation(event.second);
-}
-
-void AnimationSetter::set_move_animation(int dir, const std::vector<int> &ids) {
+int AnimationSetter::set_move_anim(int dir, const std::vector<int> &ids) {
     currDir = dir;
     for (auto currId : ids){
         animObjList[currId].second = true;
     }
-    for (auto currId : ids){
-        animObjList[currId].first->setAnimation(this);
-    }
-    move(ids, dir);
+    auto animFrames = set_animation(ids);
+    change_coord(ids, dir);
     for (auto currId : ids){
         animObjList[currId].second = false;
     }
     currDir = MIDDLE;
+    return animFrames;
 }
 
 bool AnimationSetter::isMoving(int id) {
@@ -45,5 +35,22 @@ AnimationSetter::AnimationSetter(int n, int m) : GameMap(n, m){ }
 void AnimationSetter::add_anim_obj(AnimatedObject *obj) {
     animObjList[obj->id] = {obj, false};
 }
+
+void AnimationSetter::add_obj(MapObject *obj, int coord) {
+    place(obj, coord);
+}
+
+int AnimationSetter::set_special_anim(const std::vector<int> &ids) {
+    return set_animation(ids);
+}
+
+int AnimationSetter::set_animation(const std::vector<int> &ids) {
+    int animFrames = 0;
+    for (auto currId : ids)
+        animFrames = std::max(animFrames, animObjList.at(currId).first->set_animation(*this));
+    return animFrames;
+}
+
+
 
 

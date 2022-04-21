@@ -16,11 +16,12 @@ Flag *FlagFactory::make_flag(int id, int selectable, int x, int y) {
     auto flag = new Flag(id);
     flag->coord = y * mapWidth + x;
     flag->body = {body};
-    flag->body[0].move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)));
+    flag->body.move(static_cast<Vector2f>(Vector2i(x * tileWidth, y * tileHeight)));
     flag->selectable = selectable;
     storage->add_object(flag);
     storage->add_special(flag);
     storage->add_graph_obj(flag);
+    storage->add_anim_obj(flag);
     return flag;
 }
 

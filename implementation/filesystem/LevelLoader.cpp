@@ -24,12 +24,12 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
     file.open(fileName, std::ios::binary | std::ios::in);
     int n = read(), m = read();
 
+    init_level(n, m, window, control, storage);
+
     FlagFactory flagFactory(m, storage);
     LevelBordFactory levelBordFactory(m, n,  storage);
     BlockFactory blockFactory(m, storage);
-    AthFactory athFactory(m, control, storage);
-
-    init_level(n, m, window, control, storage);
+    AthFactory athFactory(m, storage);
 
     while (!file.eof()){
         int type = read();
@@ -79,7 +79,7 @@ void LevelLoader::init_level(int n, int m, sf::RenderWindow *window, Control *co
     auto interface = new Interface;
     animationHandler->set_links(renderer);
     graphicLogic->set_links(animationSetter, animationHandler, renderer);
-    mapMaster->set_graphic_logic(graphicLogic);
+    mapMaster->set_links(graphicLogic, control);
     renderer->set_window(window);
     interface->set_links(window, control, renderer);
     storage->add_level(graphicLogic, mapMaster, animationSetter, animationHandler,

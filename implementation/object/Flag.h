@@ -7,24 +7,26 @@
 
 #include <bitset>
 #include "Special.h"
-#include "GraphicObject.h"
+#include "AnimatedObject.h"
 #include "globals.h"
 
 class FlagFactory;
 
-class Flag : public virtual Special, public virtual GraphicObject{
+class Flag : public virtual Special, public virtual AnimatedObject{
 public:
-    int getSpecialType() override;
-    void specialAct() override;
-    bool checkIfRun(GameMap &m) override;
-    std::vector<sf::Sprite> &get_sprites() override;
+    bool specialAct(MapMaster &master) override;
+    void render(sf::RenderWindow &window) override;
+    void next_animation_frame() override;
+    int set_animation(AnimationSetter &setter) override;
     explicit Flag(int id);
-    ~Flag() = default;
+    ~Flag() override = default;
 
 private:
-    std::vector<sf::Sprite> body;
+    sf::Sprite body;
+    sf::Sprite victoryScreen;
     std::bitset<Globals::maxObjCount> selectable;
-    size_t coord;
+    int coord;
+    bool displayVictoryScreen = false;
     friend FlagFactory;
 };
 

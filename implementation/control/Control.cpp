@@ -19,7 +19,11 @@ using namespace commTypeEnum;
 
 void Control::add_message(const Message &message) { commandLog.push(message); }
 
-void Control::controlLoop() {
+void Control::level_loop(int level_num) {
+    loader->load_level(level_num, &window, this, storage);
+    interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
+    mapMaster = reinterpret_cast<MapMaster *>(storage->get(storageTypesEnum::MAP_MASTER));
+    graphicLogic = reinterpret_cast<GraphicLogic *>(storage->get(storageTypesEnum::GRAPHIC_LOGIC));
     while (true){
         interface->read_input();
         while (!commandLog.empty()){
@@ -42,8 +46,8 @@ void Control::controlLoop() {
                 case LE_PRESS:
                     move(LEFT);
                     break;
-                case ESC_PRESS:
                 case WIN:
+                case ESC_PRESS:
                     quit();
                     return;
                 default: break;
@@ -56,10 +60,9 @@ void Control::controlLoop() {
 Control::Control() : storage(new Storage), loader(new LevelLoader()){
    window.create(VideoMode(Globals::windowWidth, Globals::windowHeight),
                  "Athlete", Style::Titlebar);
-   loader->load_level(1, &window, this, storage);
-   interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
-   mapMaster = reinterpret_cast<MapMaster *>(storage->get(storageTypesEnum::MAP_MASTER));
-   graphicLogic = reinterpret_cast<GraphicLogic *>(storage->get(storageTypesEnum::GRAPHIC_LOGIC));
+   interface = nullptr;
+   graphicLogic = nullptr;
+   mapMaster = nullptr;
 }
 
 void Control::move(int dir) {
@@ -69,14 +72,20 @@ void Control::move(int dir) {
 
 void Control::quit() {
     storage->clear();
-    window.close();
+    interface = nullptr;
+    graphicLogic = nullptr;
+    mapMaster = nullptr;
     while (!commandLog.empty())
         commandLog.pop();
 }
 
 Control::~Control() {
-    quit();
+    window.close();
     delete storage;
     delete loader;
+}
+
+void Control::menu_loop() {
+
 }
 

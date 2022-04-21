@@ -5,5 +5,6 @@
 
 int main(){
     Control control;
-    control.controlLoop();
+    control.level_loop(1);
+    control.level_loop(2);
 }

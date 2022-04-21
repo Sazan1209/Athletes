@@ -22,7 +22,8 @@ public:
     Control();
     ~Control();
     void add_message(const Message &message);
-    void controlLoop();
+    void level_loop(int levelLoop);
+    void menu_loop();
     void move(int dir);
     void quit();
 

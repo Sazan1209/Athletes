@@ -8,10 +8,12 @@
 #include <SFML/Window.hpp>
 #include "Object.h"
 
+class Interface;
+
 class Button : virtual public Object{
 public:
-    virtual bool click(sf::Event, bool shift) = 0;
-    virtual bool mouseover(sf::Event) = 0;
+    virtual bool click(sf::Event, Interface &interface) = 0;
+    ~Button() override = default;
 };
 
 

@@ -13,15 +13,16 @@ class LevelBordFactory;
 class LevelBord : public MapObject, public GraphicObject{
 
 public:
-    std::vector<int> getDirOffsets(int dir) override;
-    int getDirMoveType(int dir) override;
-    void place(GameMap &m, size_t coord) override;
+    bool move(MapMaster &master, MoveState &state, int dir) override;
+    void place(GameMap &m, int coord) override;
     //Not actually supposed to be called
-    void displace(GameMap &m, size_t coord) override;
-    std::vector<sf::Sprite> &get_sprites() override;
+    void displace(GameMap &m, int coord) override;
+    void render(sf::RenderWindow &window) override;
 
     LevelBord();
-    ~LevelBord() = default;
+    ~LevelBord() override = default;
+
+private:
     enum tileNames{
         B_TILE,
         O_TILE,
@@ -30,9 +31,10 @@ public:
         II_TILE = 10,
         C_TILE = 12
     };
-private:
+
     std::vector<sf::Sprite> sprites;
     std::vector<int> absTileCoord;
+
     friend LevelBordFactory;
 };
 

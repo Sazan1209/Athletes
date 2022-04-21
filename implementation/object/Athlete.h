@@ -15,21 +15,24 @@ class Control;
 
 class Athlete : virtual public Button, virtual public Single, virtual public AnimatedObject{
 public:
-    bool mouseover(sf::Event) override;
-    bool click(sf::Event, bool shift) override;
-    void setAnimation(AnimationSetter *setter) override;
-    void nextAnimationFrame() override;
-    std::vector<sf::Sprite> &get_sprites() override;
-    Athlete(int id, int mapWidth);
-    ~Athlete() = default;
+    bool click(sf::Event, Interface &interface) override;
+
+    int set_animation(AnimationSetter &setter) override;
+    void next_animation_frame() override;
+
+    void render(sf::RenderWindow &window) override;
+
+    bool move(MapMaster &master, MoveState &state, int dir) override;
+
+    explicit Athlete(int id);
+    ~Athlete() override = default;
 
 private:
-    void move(int moveDir);
+    bool move_ath_down(MapMaster &master, MoveState &state);
+    void move_sprites(int moveDir);
 
-    Control *control = nullptr;
-    sf::RectangleShape hitBox;
     std::vector<sf::Sprite> sprites;
-    std::vector<sf::Sprite> tileSet;
+    static std::vector<sf::Texture> *tileSet;
     sf::Vector2f graphCoord;
     const int *currAnimationSpec[4] = {nullptr, nullptr, nullptr, nullptr}; //body, lHand, rHand, legs
 

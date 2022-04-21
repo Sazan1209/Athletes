@@ -25,11 +25,6 @@ namespace filesConstants{
 
 namespace storageTypesEnum{
     enum storageTypes{
-        ANIMATED = 1,
-        BUTTON = 2,
-        GRAPHIC = 4,
-        MAP = 8,
-        SPECIAL = 16,
         INTERFACE,
         GRAPHIC_LOGIC,
         MAP_MASTER

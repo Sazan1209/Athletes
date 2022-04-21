@@ -8,38 +8,36 @@
 #include <bitset>
 #include <queue>
 #include "GameMap.h"
-#include "globals.h"
 
+class Control;
 class Special;
+class Message;
 class GraphicLogic;
 
-class MapMaster {
+class MapMaster : public GameMap{
 
 public:
 
-    MapMaster(int n, int m);
-    void set_graphic_logic(GraphicLogic *graphicLogic);
-
     void move(const std::vector<int> &athleteId, int dir);
-    void place_obj(MapObject *curr, size_t coord);
+    void win(int flagId);
+
+    void place_obj(MapObject *curr, int coord);
     void place_spec(Special *curr);
+    void set_links(GraphicLogic *graphicLogic, Control *control);
+
+    MapMaster(int n, int m);
+    ~MapMaster() override = default;
 
 private:
-    constexpr static size_t maxObjCount = Globals::maxObjCount;
+    void check_special();
+    void send_message(const Message &message);
+
+    bool didWin = false;
     std::vector<int> objIds;
     std::vector<Special *> specList;
-    int currTurn = 0;
 
-    void check_special();
-    bool move_obj(int id, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable,
-                  std::bitset<maxObjCount> &stuck);
-    bool move_simple(MapObject &curr, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable,
-                     std::bitset<maxObjCount> &stuck);
-    bool move_ath(MapObject &curr, int dir, std::vector<int> &moved, std::bitset<maxObjCount> &movable,
-                  std::bitset<maxObjCount> &stuck);
-
-    GameMap gameMap;
     GraphicLogic *graphicLogic = nullptr;
+    Control *control = nullptr;
 };
 
 

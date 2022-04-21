@@ -7,20 +7,21 @@
 #include "enums.h"
 #include "globals.h"
 
-using namespace moveTypeEnum;
-
-std::vector<int> LevelBord::getDirOffsets(int dir) { return {}; }
-
-int LevelBord::getDirMoveType(int dir) { return NONE; }
-
-void LevelBord::place(GameMap &m, size_t coord) {
+void LevelBord::place(GameMap &m, int coord) {
     for (auto currCoord : absTileCoord){
         m.set(currCoord, id);
     }
 }
 
-void LevelBord::displace(GameMap &m, size_t coord) { }
-
-std::vector<sf::Sprite> &LevelBord::get_sprites() { return sprites; }
+void LevelBord::displace(GameMap &m, int coord) { }
 
 LevelBord::LevelBord() : Object(1) {}
+
+bool LevelBord::move(MapMaster &master, MoveState &state, int dir) {
+    return false;
+}
+
+void LevelBord::render(sf::RenderWindow &window) {
+    for (auto &sprite : sprites)
+        window.draw(sprite);
+}

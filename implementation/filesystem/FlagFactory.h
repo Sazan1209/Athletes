@@ -9,6 +9,7 @@
 #include "SFML/Graphics.hpp"
 
 class Storage;
+class Control;
 
 class FlagFactory {
 public:

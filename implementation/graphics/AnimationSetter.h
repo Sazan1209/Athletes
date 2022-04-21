@@ -14,17 +14,19 @@ class AnimatedObject;
 
 class AnimationSetter : public GameMap{
 public:
-    void set_animation(const std::pair<int, std::vector<int>> &event);
-    void set_move_animation(int dir, const std::vector<int> &ids);
-    //void set_special_animation(const std::vector<int> &ids);
+    int set_move_anim(int dir, const std::vector<int> &ids);
+    int set_special_anim(const std::vector<int> &ids);
     bool isMoving(int id);
     int getMoveDir();
     AnimationSetter(int n, int m);
-    ~AnimationSetter() = default;
+    ~AnimationSetter() override = default;
     void add_anim_obj(AnimatedObject * obj);
+    void add_obj(MapObject *obj, int coord);
 private:
+    int set_animation(const std::vector<int> &ids);
     std::unordered_map<int, std::pair<AnimatedObject *, bool>> animObjList{};
     int currDir = dirEnum::MIDDLE;
+
 };
 
 #endif //ATHLETES_ANIMATIONSETTER_H

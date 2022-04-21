@@ -39,10 +39,10 @@ void Storage::clear() {
     renderer = nullptr;
     delete interface;
     interface = nullptr;
-    /*for (auto &curr : objList){
+    for (auto &curr : objList){
         delete curr;
         curr = nullptr;
-    }*/
+    }
     for (auto &curr : tileSets){
         delete curr;
         curr = nullptr;
@@ -67,7 +67,7 @@ void Storage::add_object(Object *obj) {
 
 void Storage::add_map_obj(MapObject *obj, int coord) {
     mapMaster->place_obj(reinterpret_cast<MapObject *>(obj), coord);
-    animationSetter->place(reinterpret_cast<MapObject *>(obj), coord);
+    animationSetter->add_obj(reinterpret_cast<MapObject *>(obj), coord);
 }
 
 void Storage::add_anim_obj(AnimatedObject *obj) {
@@ -86,5 +86,3 @@ void Storage::add_graph_obj(GraphicObject *obj) {
 void Storage::add_button(Button *obj) {
     interface->add_button(reinterpret_cast<Button *>(obj));
 }
-
-

@@ -4,6 +4,17 @@ project(athletes)
 option(MAKE_LEVELS ON)
 
 set(
+        dirs
+        ${CMAKE_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/gameplay
+        ${CMAKE_SOURCE_DIR}/filesystem
+        ${CMAKE_SOURCE_DIR}/graphics
+        ${CMAKE_SOURCE_DIR}/control
+        ${CMAKE_SOURCE_DIR}/object
+        ${CMAKE_SOURCE_DIR}/object/interfaces
+)
+
+set(
         src
         gameplay/MapMaster.cpp
         gameplay/GameMap.cpp
@@ -26,7 +37,7 @@ set(
         object/Athlete.cpp
         object/Block.cpp
         object/Flag.cpp
-)
+        gameplay/MoveState.cpp gameplay/MoveState.h)
 
 add_executable(
         athletes
@@ -37,14 +48,7 @@ add_executable(
 target_include_directories(
         athletes
         PRIVATE
-        ${CMAKE_SOURCE_DIR}
-        ${CMAKE_SOURCE_DIR}/gameplay
-        ${CMAKE_SOURCE_DIR}/filesystem
-        ${CMAKE_SOURCE_DIR}/gameplay/MapObject
-        ${CMAKE_SOURCE_DIR}/graphics
-        ${CMAKE_SOURCE_DIR}/control
-        ${CMAKE_SOURCE_DIR}/object
-        ${CMAKE_SOURCE_DIR}/object/interfaces
+        ${dirs}
 )
 
 target_link_libraries(
@@ -61,14 +65,19 @@ add_executable(
 target_include_directories(
         levelCreator1
         PRIVATE
-        ${CMAKE_SOURCE_DIR}
-        ${CMAKE_SOURCE_DIR}/gameplay
-        ${CMAKE_SOURCE_DIR}/filesystem
-        ${CMAKE_SOURCE_DIR}/gameplay/MapObject
-        ${CMAKE_SOURCE_DIR}/graphics
-        ${CMAKE_SOURCE_DIR}/control
-        ${CMAKE_SOURCE_DIR}/object
-        ${CMAKE_SOURCE_DIR}/object/interfaces
+        ${dirs}
+)
+
+add_executable(
+        levelCreator2
+        levelCreator/LevelCreator.cpp
+        levelCreator/level2.cpp
+)
+
+target_include_directories(
+        levelCreator2
+        PRIVATE
+        ${dirs}
 )
 
 

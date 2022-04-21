@@ -30,13 +30,9 @@ void Interface::read_input() {
                     return;
                 break;
             }
-            case Event::MouseMoved: {
-                if (handle_move(event) )
-                    return;
-                break;
-            }
             case Event::KeyReleased:{
                 handle_key_release(event);
+                break;
             }
             default: break;
         }
@@ -47,23 +43,23 @@ void Interface::read_input() {
 bool Interface::handle_key(const Event &event) {
     switch (event.key.code) {
         case Keyboard::Escape:{
-            control->add_message({ESC_PRESS, {}});
+            send_message({ESC_PRESS, {}});
             return true;
         }
         case Keyboard::Right:{
-            control->add_message({RI_PRESS, {}});
+            send_message({RI_PRESS, {}});
             return true;
         }
         case Keyboard::Left:{
-            control->add_message({LE_PRESS, {}});
+            send_message({LE_PRESS, {}});
             return true;
         }
         case Keyboard::Down:{
-            control->add_message({DO_PRESS, {}});
+            send_message({DO_PRESS, {}});
             return true;
         }
         case Keyboard::Up:{
-            control->add_message({UP_PRESS, {}});
+            send_message({UP_PRESS, {}});
             return true;
         }
         case Keyboard::LShift:
@@ -75,20 +71,10 @@ bool Interface::handle_key(const Event &event) {
 bool Interface::handle_click(const Event &event) {
     bool res = false;
     for (auto curr : buttonList){
-        res |= curr->click(event, shiftPressed);
+        res |= curr->click(event, *this);
     }
     return res;
 }
-
-bool Interface::handle_move(const Event &event) {
-    bool res = false;
-    for (auto curr : buttonList){
-        res |= curr->mouseover(event);
-    }
-    return res;
-}
-
-void Interface::clear_buttons() { buttonList = {}; }
 
 bool Interface::handle_key_release(const Event &event) {
     switch (event.key.code) {
@@ -104,4 +90,10 @@ void Interface::set_links(sf::Window *wind, Control *cont, Renderer *renderer1) 
     renderer = renderer1;
 }
 
+void Interface::send_message(const Message &message) {
+    control->add_message(message);
+}
 
+bool Interface::shift_is_pressed() {
+    return shiftPressed;
+}

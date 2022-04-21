@@ -23,12 +23,9 @@ public:
 private:
 
     std::queue<Message> eventLog;
-    std::pair<int, std::vector<int>> concat_event();
-    AnimationSetter *animationSetter = nullptr;
+    AnimationSetter *setter = nullptr;
     AnimationHandler *animationHandler = nullptr;
     Renderer *renderer = nullptr;
-
-    const int animationFrames = 4; //todo choose animationFrames
 };
 
 

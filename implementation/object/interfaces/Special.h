@@ -6,13 +6,12 @@
 #define ATHLETES_SPECIAL_H
 
 #include "Object.h"
-class GameMap;
+class MapMaster;
 
 class Special : virtual public Object {
 public:
-    virtual int getSpecialType() = 0;
-    virtual void specialAct() = 0;
-    virtual bool checkIfRun(GameMap &m) = 0;
+    virtual bool specialAct(MapMaster &master) = 0;
+    ~Special() override = default;
 };
 
 #endif //ATHLETES_SPECIAL_H

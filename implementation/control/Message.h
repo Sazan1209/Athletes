@@ -10,7 +10,7 @@
 class Message {
 public:
     inline Message(int type, std::vector<int> data) : type(type), data(std::move(data)){};
-    inline Message(const Message &m) = default;
+    Message(const Message &m) = default;
     int type;
     std::vector<int> data;
 };
