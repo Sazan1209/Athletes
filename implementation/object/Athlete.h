@@ -47,16 +47,23 @@ namespace athleteEnums{
         PUSH, BODY_TILE,
         PASS, END, MOVE //MOVE has to be last
     };
-    constexpr static const int animationSpec[5][4] ={
+    constexpr static const int animationSpec[10][4] ={
             {MOVE + 0, MOVE + 0, MOVE + 0, END}, //move up
             {MOVE + 1, MOVE + 1, MOVE + 1, END}, //move right
             {MOVE + 2, MOVE + 2, MOVE + 2, END}, //move down
             {MOVE + 3, MOVE + 3, MOVE + 3, END}, //move left
+            {PUSH, PASS, L_LOWERED, END},
+            {PUSH, PASS, R_LOWERED, END},
+            {L_LOWERED, PUSH, L_RAISED, END},
+            {R_LOWERED, PUSH, R_RAISED, END},
+            {STEP_L, STEP_L, STILL, END},
+            {STEP_R, STEP_R, STILL, END}
+
     };
     enum animSpecType{
-        MOVE_U, MOVE_R, MOVE_D, MOVE_L,
-        L_PUSH_A, L_RAISE_A,
-        R_PUSH_A, R_RAISE_A,
+        MOVE_U,
+        PUSH_L_A = 4, PUSH_R_A,
+        L_RAISE_A, R_RAISE_A,
         WALK_R, WALK_L
     };
     enum bodyPart{

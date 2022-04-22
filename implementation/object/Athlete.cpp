@@ -48,7 +48,6 @@ void Athlete::next_animation_frame() {
         else{
             if (*curr != PASS){
                 sprites[i].setTexture((*tileSet)[*curr]) ;
-                sprites[i].move(graphCoord);
             }
             currAnimationSpec[i] ++;
         }
@@ -70,12 +69,50 @@ void Athlete::move_sprites(int moveDir) {
 }
 
 int Athlete::set_animation(AnimationSetter &setter) {
-    //size_t coord = setter->getCoord(id);
-    //const int *step = setter->step;
+    auto moveDir = setter.getMoveDir();
+    auto coord = setter.getCoord(id);
     if (setter.isMoving(id)){
-        currAnimationSpec[BODY] = animationSpec[MOVE_U + setter.getMoveDir()];
+        currAnimationSpec[BODY] = animationSpec[MOVE_U + moveDir];
+        if (moveDir == RIGHT){
+            currAnimationSpec[LEGS] = animationSpec[WALK_R];
+            if (setter.getId(coord + setter.step[RIGHT])){
+                currAnimationSpec[R_HAND] = animationSpec[PUSH_R_A];
+            }
+        } else if (moveDir == LEFT){
+            currAnimationSpec[LEGS] = animationSpec[WALK_L];
+            if (setter.getId(coord + setter.step[LEFT])){
+                currAnimationSpec[L_HAND] = animationSpec[PUSH_L_A];
+            }
+        }
+        return 4;
     }
-    return 3;
+    if (moveDir == MIDDLE){
+        if (setter.getId(coord + setter.step[UP]) > 1){
+            sprites[L_HAND].setTexture((*tileSet)[L_RAISED]);
+            sprites[R_HAND].setTexture((*tileSet)[R_RAISED]);
+            return 0;
+        }
+        if (setter.getId(coord + setter.step[UP] + setter.step[RIGHT]) > 1)
+            sprites[R_HAND].setTexture((*tileSet)[R_RAISED]);
+        else
+            sprites[R_HAND].setTexture((*tileSet)[R_LOWERED]);
+
+        if (setter.getId(coord + setter.step[UP] + setter.step[LEFT]) > 1)
+            sprites[L_HAND].setTexture((*tileSet)[L_RAISED]);
+        else
+            sprites[L_HAND].setTexture((*tileSet)[L_LOWERED]);
+        return 0;
+    }
+    if (moveDir == UP){
+        if (setter.isMoving(setter.getId(coord + setter.step[RIGHT]))){
+            currAnimationSpec[R_HAND] = animationSpec[R_RAISE_A];
+        }
+        if (setter.isMoving(setter.getId(coord + setter.step[LEFT]))){
+            currAnimationSpec[L_HAND] = animationSpec[L_RAISE_A];
+        }
+        return 4;
+    }
+    return 0;
 }
 
 Athlete::Athlete(int id) : Object(id), Single(id) { }

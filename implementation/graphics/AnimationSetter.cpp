@@ -16,7 +16,7 @@ int AnimationSetter::set_move_anim(int dir, const std::vector<int> &ids) {
         animObjList[currId].second = true;
     }
     auto animFrames = set_animation(ids);
-    change_coord(ids, dir);
+    change_coord(ids, step[dir]);
     for (auto currId : ids){
         animObjList[currId].second = false;
     }
@@ -32,8 +32,10 @@ int AnimationSetter::getMoveDir() { return currDir; }
 
 AnimationSetter::AnimationSetter(int n, int m) : GameMap(n, m){ }
 
-void AnimationSetter::add_anim_obj(AnimatedObject *obj) {
+void AnimationSetter::add_anim_obj(AnimatedObject *obj, bool aSet) {
     animObjList[obj->id] = {obj, false};
+    if (aSet)
+        alwaysSet.push_back(obj->id);
 }
 
 void AnimationSetter::add_obj(MapObject *obj, int coord) {
@@ -48,7 +50,15 @@ int AnimationSetter::set_animation(const std::vector<int> &ids) {
     int animFrames = 0;
     for (auto currId : ids)
         animFrames = std::max(animFrames, animObjList.at(currId).first->set_animation(*this));
+    for (auto currId : alwaysSet){
+        if (!animObjList.at(currId).second)
+            animFrames = std::max(animFrames, animObjList.at(currId).first->set_animation(*this));
+    }
     return animFrames;
+}
+
+void AnimationSetter::set_still_anim() {
+    set_animation({});
 }
 
 

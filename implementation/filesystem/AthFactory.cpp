@@ -26,7 +26,7 @@ Athlete *AthFactory::make_athlete(int id, int x, int y) {
     ath->graphCoord = graphCoord;
 
     storage->add_object(ath);
-    storage->add_anim_obj(ath);
+    storage->add_anim_obj(ath, true);
     storage->add_map_obj(ath, y * mapWidth + x);
     storage->add_graph_obj(ath);
     storage->add_button(ath);

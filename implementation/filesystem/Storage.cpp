@@ -70,8 +70,8 @@ void Storage::add_map_obj(MapObject *obj, int coord) {
     animationSetter->add_obj(reinterpret_cast<MapObject *>(obj), coord);
 }
 
-void Storage::add_anim_obj(AnimatedObject *obj) {
-    animationSetter->add_anim_obj(obj);
+void Storage::add_anim_obj(AnimatedObject *obj, bool alwaysSet) {
+    animationSetter->add_anim_obj(obj, alwaysSet);
     animationHandler->add_obj(obj);
 }
 

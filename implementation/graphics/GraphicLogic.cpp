@@ -29,7 +29,7 @@ void GraphicLogic::graphic_loop() {
         }
         eventLog.pop();
         animationHandler->animate(animFrames);
-        renderer->render();
+        setter->set_still_anim();
     }
     renderer->render();
 }
