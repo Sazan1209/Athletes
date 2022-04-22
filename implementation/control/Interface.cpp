@@ -10,7 +10,7 @@
 #include "enums.h"
 
 using namespace commTypeEnum;
-
+using namespace dirEnum;
 using namespace sf;
 
 
@@ -47,19 +47,19 @@ bool Interface::handle_key(const Event &event) {
             return true;
         }
         case Keyboard::Right:{
-            send_message({RI_PRESS, {}});
+            send_message({ARR_PRESS, {RIGHT}});
             return true;
         }
         case Keyboard::Left:{
-            send_message({LE_PRESS, {}});
+            send_message({ARR_PRESS, {LEFT}});
             return true;
         }
         case Keyboard::Down:{
-            send_message({DO_PRESS, {}});
+            send_message({ARR_PRESS, {DOWN}});
             return true;
         }
         case Keyboard::Up:{
-            send_message({UP_PRESS, {}});
+            send_message({ARR_PRESS, {UP}});
             return true;
         }
         case Keyboard::LShift:

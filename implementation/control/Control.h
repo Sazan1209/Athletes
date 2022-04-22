@@ -16,6 +16,7 @@ class LevelLoader;
 class Message;
 class Storage;
 class GraphicLogic;
+class MenuLoader;
 
 class Control {
 public:
@@ -25,7 +26,7 @@ public:
     void level_loop(int levelLoop);
     void menu_loop();
     void move(int dir);
-    void quit();
+    void clear();
 
 private:
     Troupe troupe;
@@ -33,6 +34,7 @@ private:
     MapMaster *mapMaster;
     GraphicLogic *graphicLogic;
     LevelLoader *loader;
+    MenuLoader *menuLoader;
     Storage *storage;
     sf::RenderWindow window;
     std::queue<Message> commandLog;

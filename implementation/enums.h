@@ -24,10 +24,8 @@ namespace dirEnum{
 namespace commTypeEnum{
     enum commType{
         ESC_PRESS,
-        RI_PRESS,
-        LE_PRESS,
-        UP_PRESS,
-        DO_PRESS,
+        ARR_PRESS,
+        LEVEL_SEL,
         WIN,
         ADD_ATH,
         CLEAR_ATH,

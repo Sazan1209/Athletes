@@ -21,8 +21,6 @@ public:
 
     LevelBord();
     ~LevelBord() override = default;
-
-private:
     enum tileNames{
         B_TILE,
         O_TILE,
@@ -31,6 +29,7 @@ private:
         II_TILE = 10,
         C_TILE = 12
     };
+private:
 
     std::vector<sf::Sprite> sprites;
     std::vector<int> absTileCoord;

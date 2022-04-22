@@ -23,6 +23,9 @@ using namespace Globals;
 void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *control, Storage *storage) {
     std::string fileName = "../files/Level" + std::to_string(level) + ".bin";
     file.open(fileName, std::ios::binary | std::ios::in);
+    if (!file.is_open()){
+        throw std::invalid_argument(fileName + " does not exist");
+    }
     int n = read(), m = read();
 
     init_level(n, m, window, control, storage);

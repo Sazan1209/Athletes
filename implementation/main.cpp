@@ -5,6 +5,6 @@
 
 int main(){
     Control control;
-    control.level_loop(1);
-    control.level_loop(2);
+    //control.level_loop(1);
+    control.menu_loop();
 }

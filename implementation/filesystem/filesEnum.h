@@ -11,7 +11,8 @@ namespace entityTypeEnum{
         ATHLETE_TILE_SET,
         BLOCK_TILE_SET,
         L_BORD_TILE_SET,
-        FLAG_TILE, //Tile sets have to go first
+        FLAG_TILE,
+        MENU_BUTTON_TILE_SET, //tile sets have to go first
         ATHLETE,
         BLOCK,
         LEVEL_BORD,
@@ -20,7 +21,7 @@ namespace entityTypeEnum{
 }
 
 namespace filesConstants{
-    constexpr int tileSetsNum = 4;
+    constexpr int tileSetsNum = 5;
 }
 
 namespace storageTypesEnum{

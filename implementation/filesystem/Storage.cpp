@@ -86,3 +86,8 @@ void Storage::add_graph_obj(GraphicObject *obj) {
 void Storage::add_button(Button *obj) {
     interface->add_button(reinterpret_cast<Button *>(obj));
 }
+
+void Storage::add_menu(Renderer *rend, Interface *inter) {
+    renderer = rend;
+    interface = inter;
+}

@@ -26,7 +26,7 @@ set(
         filesystem/Storage.cpp
         control/Control.cpp
         control/Troupe.cpp
-        graphics/Interface.cpp
+        control/Interface.cpp
         graphics/Renderer.cpp
         graphics/GraphicLogic.cpp
         graphics/AnimationSetter.cpp
@@ -37,7 +37,7 @@ set(
         object/Athlete.cpp
         object/Block.cpp
         object/Flag.cpp
-        gameplay/MoveState.cpp gameplay/MoveState.h)
+        gameplay/MoveState.cpp gameplay/MoveState.h object/MenuButton.cpp object/MenuButton.h filesystem/MenuButtonFactory.cpp filesystem/MenuButtonFactory.h filesystem/MenuLoader.cpp filesystem/MenuLoader.h)
 
 add_executable(
         athletes
