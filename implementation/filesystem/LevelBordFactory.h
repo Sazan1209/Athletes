@@ -19,7 +19,7 @@ private:
     sf::Vector2f graphicOffset;
     int mapWidth, mapHeight;
     Storage *storage;
-    std::vector<sf::Sprite> tileSet;
+    std::vector<sf::Texture> *textures;
 };
 
 

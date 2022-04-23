@@ -16,6 +16,7 @@
 #include "AthFactory.h"
 #include "FlagFactory.h"
 #include "Storage.h"
+#include "WonkyFactory.h"
 
 using namespace entityTypeEnum;
 using namespace Globals;
@@ -34,6 +35,7 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
     LevelBordFactory levelBordFactory(m, n,  storage, graphicOffset);
     BlockFactory blockFactory(m, storage, graphicOffset);
     AthFactory athFactory(m, storage, graphicOffset);
+    WonkyFactory wonkyFactory(m, storage, graphicOffset);
 
     while (!file.eof()){
         int type = read();
@@ -62,6 +64,15 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
                 levelBordFactory.make_level(spec);
                 break;
             }
+            case WONKY:{
+                int id = read(), x = read(), y = read(), size = read();
+                std::vector<std::tuple<int, int, int>> spec(size);
+                for (; size; size --){
+                    spec[size - 1] = {read(), read(), read()};
+                }
+                wonkyFactory.make_wonky(id, x, y, spec);
+            }
+
             default: break;
         }
     }

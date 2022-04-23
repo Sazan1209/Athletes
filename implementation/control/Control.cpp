@@ -66,6 +66,7 @@ void Control::move(int dir) {
 
 void Control::clear() {
     storage->clear();
+    troupe.clear();
     interface = nullptr;
     graphicLogic = nullptr;
     mapMaster = nullptr;

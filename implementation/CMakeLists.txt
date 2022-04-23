@@ -37,7 +37,7 @@ set(
         object/Athlete.cpp
         object/Block.cpp
         object/Flag.cpp
-        gameplay/MoveState.cpp gameplay/MoveState.h object/MenuButton.cpp object/MenuButton.h filesystem/MenuButtonFactory.cpp filesystem/MenuButtonFactory.h filesystem/MenuLoader.cpp filesystem/MenuLoader.h)
+        gameplay/MoveState.cpp gameplay/MoveState.h object/MenuButton.cpp object/MenuButton.h filesystem/MenuButtonFactory.cpp filesystem/MenuButtonFactory.h filesystem/MenuLoader.cpp filesystem/MenuLoader.h object/Wonky.cpp object/Wonky.h filesystem/WonkyFactory.cpp filesystem/WonkyFactory.h)
 
 add_executable(
         athletes
@@ -57,25 +57,12 @@ target_link_libraries(
         )
 
 add_executable(
-        levelCreator1
+        levelCreator
         levelCreator/LevelCreator.cpp
-        levelCreator/level1.cpp
-)
+        levelCreator/level4.cpp levelCreator/level4.cpp)
 
 target_include_directories(
-        levelCreator1
-        PRIVATE
-        ${dirs}
-)
-
-add_executable(
-        levelCreator2
-        levelCreator/LevelCreator.cpp
-        levelCreator/level2.cpp
-)
-
-target_include_directories(
-        levelCreator2
+        levelCreator
         PRIVATE
         ${dirs}
 )

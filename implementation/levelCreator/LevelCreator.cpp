@@ -25,7 +25,7 @@ void LevelCreator::write_level_bord(const char *bord) {
     for (int i = 0; i < n; i ++){
         for (int j = 0; j < m; j ++){
             if (bord[i * m + j] == 'B'){
-                res.push_back({j, i, tile(i * m + j, bord)});
+                res.push_back({j, i, tile(i * m + j, bord, n, m)});
             }
         }
     }
@@ -41,7 +41,7 @@ void LevelCreator::write_level_bord(const char *bord) {
 
 
 
-int LevelCreator::tile(int coord, const char *bord) {
+int LevelCreator::tile(int coord, const char *bord, int n, int m) {
     bool up = (bord[coord - m] == 'B'), ri = bord[coord + 1]  == 'B',
     dow = bord[coord + m]  == 'B', le = bord[coord - 1] == 'B';
     int sum = up + ri + dow + le;
@@ -98,4 +98,25 @@ void LevelCreator::write_flag(int id, int selectable, int x, int y) {
 
 }
 
-
+void LevelCreator::write_wonky(int id, int x, int y, const char *wonky, int n, int m) {
+    write(entityTypeEnum::WONKY);
+    std::vector<std::tuple<int, int, int>> res;
+    for (int i = 1; i < n - 1; i ++){
+        for (int j = 1; j < m - 1; j ++){
+            if (wonky[i * m + j] == 'B'){
+                res.push_back({j - 1, i - 1, tile(i * m + j, wonky, n, m)});
+            }
+        }
+    }
+    write(id);
+    write(x);
+    write(y);
+    write(static_cast<int>(res.size()));
+    for (auto curr : res){
+        int a, b, c;
+        std::tie(a, b, c) = curr;
+        write(a);
+        write(b);
+        write(c);
+    }
+}

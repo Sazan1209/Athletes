@@ -34,7 +34,7 @@ int Block::set_animation(AnimationSetter &setter) {
                 break;
             }
             case LEFT :{
-                moveOffset = static_cast<sf::Vector2f>(sf::Vector2i(tileWidth / 3, 0));
+                moveOffset = static_cast<sf::Vector2f>(sf::Vector2i(-tileWidth / 3, 0));
                 break;
             }
         }
