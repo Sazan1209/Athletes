@@ -4,7 +4,7 @@
 
 #include "LevelCreator.h"
 
-int main(){
+void level0(){
     LevelCreator levelCreator("../files/Level0.bin",6, 11);
     levelCreator.begin_level();
     char lBord[] =

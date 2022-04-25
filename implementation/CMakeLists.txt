@@ -17,12 +17,17 @@ set(
 set(
         src
         gameplay/MapMaster.cpp
+        gameplay/MoveState.cpp
         gameplay/GameMap.cpp
         filesystem/AthFactory.cpp
         filesystem/BlockFactory.cpp
         filesystem/FlagFactory.cpp
         filesystem/LevelBordFactory.cpp
+        filesystem/WonkyFactory.cpp
+        filesystem/DoorFactory.cpp
         filesystem/LevelLoader.cpp
+        filesystem/MenuButtonFactory.cpp
+        filesystem/MenuLoader.cpp
         filesystem/Storage.cpp
         control/Control.cpp
         control/Troupe.cpp
@@ -37,7 +42,10 @@ set(
         object/Athlete.cpp
         object/Block.cpp
         object/Flag.cpp
-        gameplay/MoveState.cpp gameplay/MoveState.h object/MenuButton.cpp object/MenuButton.h filesystem/MenuButtonFactory.cpp filesystem/MenuButtonFactory.h filesystem/MenuLoader.cpp filesystem/MenuLoader.h object/Wonky.cpp object/Wonky.h filesystem/WonkyFactory.cpp filesystem/WonkyFactory.h)
+        object/MenuButton.cpp
+        object/Wonky.cpp
+        object/Door.cpp
+)
 
 add_executable(
         athletes
@@ -54,17 +62,31 @@ target_include_directories(
 target_link_libraries(
         athletes
         sfml-graphics sfml-window sfml-system
-        )
+)
 
 add_executable(
         levelCreator
         levelCreator/LevelCreator.cpp
-        levelCreator/level4.cpp levelCreator/level4.cpp)
+        levelCreator/levelGen.cpp
+        levelCreator/level0.cpp
+        levelCreator/level1.cpp
+        levelCreator/level2.cpp
+        levelCreator/level3.cpp
+        levelCreator/level4.cpp
+        levelCreator/level5.cpp
+        ${src}
+        levelCreator/level6.cpp
+)
 
 target_include_directories(
         levelCreator
         PRIVATE
         ${dirs}
+)
+
+target_link_libraries(
+        levelCreator
+        sfml-graphics sfml-window sfml-system
 )
 
 

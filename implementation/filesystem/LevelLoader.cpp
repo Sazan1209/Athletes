@@ -17,6 +17,7 @@
 #include "FlagFactory.h"
 #include "Storage.h"
 #include "WonkyFactory.h"
+#include "DoorFactory.h"
 
 using namespace entityTypeEnum;
 using namespace Globals;
@@ -36,6 +37,7 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
     BlockFactory blockFactory(m, storage, graphicOffset);
     AthFactory athFactory(m, storage, graphicOffset);
     WonkyFactory wonkyFactory(m, storage, graphicOffset);
+    DoorFactory doorFactory(m, storage, graphicOffset);
 
     while (!file.eof()){
         int type = read();
@@ -72,7 +74,11 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
                 }
                 wonkyFactory.make_wonky(id, x, y, spec);
             }
-
+            case DOOR:{
+                int id = read(), buttonX = read(), buttonY = read();
+                int doorX = read(), doorY = read(), dir = read();
+                doorFactory.makeDoor(id, buttonX, buttonY, doorX, doorY, dir);
+            }
             default: break;
         }
     }

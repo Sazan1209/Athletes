@@ -13,17 +13,19 @@ namespace entityTypeEnum{
         L_BORD_TILE_SET,
         WONKY_TILE_SET,
         FLAG_TILE,
+        DOOR_TILE_SET,
         MENU_BUTTON_TILE_SET, //tile sets have to go first
         ATHLETE,
         BLOCK,
         LEVEL_BORD,
+        DOOR,
         WONKY,
         FLAG
     };
 }
 
 namespace filesConstants{
-    constexpr int tileSetsNum = 6;
+    constexpr int tileSetsNum = 7;
 }
 
 namespace storageTypesEnum{

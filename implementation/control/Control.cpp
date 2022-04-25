@@ -26,6 +26,8 @@ void Control::level_loop(int level_num) {
     interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
     mapMaster = reinterpret_cast<MapMaster *>(storage->get(storageTypesEnum::MAP_MASTER));
     graphicLogic = reinterpret_cast<GraphicLogic *>(storage->get(storageTypesEnum::GRAPHIC_LOGIC));
+    graphicLogic->add_event({MOVE_EVENT, {MIDDLE}});
+    graphicLogic->graphic_loop();
     while (true){
         interface->read_input();
         while (!commandLog.empty()){

@@ -4,7 +4,7 @@
 
 #include "LevelCreator.h"
 
-int main() {
+void level3() {
     LevelCreator levelCreator("../files/Level3.bin", 8, 16);
     levelCreator.begin_level();
     char lBord[] =
@@ -17,7 +17,7 @@ int main() {
             ".BBBBBBBBBBBBBB."
             "................";
     levelCreator.write_level_bord(lBord);
-    levelCreator.write_flag(7, 1 << 5 | 1 << 6 | 1 << 7, 14, 1);
+    levelCreator.write_flag(7, 1 << 2 | 1 << 3 | 1 << 4, 14, 1);
     levelCreator.write_ath(2, 5, 5);
     levelCreator.write_ath(3, 6, 5);
     levelCreator.write_ath(4, 7, 5);

@@ -120,3 +120,13 @@ void LevelCreator::write_wonky(int id, int x, int y, const char *wonky, int n, i
         write(c);
     }
 }
+
+void LevelCreator::write_door(int id, int buttonX, int buttonY, int doorX, int doorY, int dir) {
+    write(entityTypeEnum::DOOR);
+    write(id);
+    write(buttonX);
+    write(buttonY);
+    write(doorX);
+    write(doorY);
+    write(dir);
+}
