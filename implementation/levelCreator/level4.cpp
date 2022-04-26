@@ -1,43 +1,32 @@
 //
-// Created by mikhail on 23.04.22.
+// Created by mikhail on 25.04.22.
 //
 
-
 #include "LevelCreator.h"
+#include "enums.h"
+
+using namespace dirEnum;
 
 void level4(){
-    LevelCreator levelCreator("../files/Level4.bin",10, 13);
+    LevelCreator levelCreator("../files/Level4.bin",7, 9);
     levelCreator.begin_level();
     char lBord[] =
-            "............."
-            "............."
-            "............."
-            "...........B."
-            ".BBB...BBBBB."
-            "........BBBB."
-            "........BBBB."
-            ".BB...BBBBBB."
-            "............."
-            ".BBBBBBBBBBB."
-            ".............";
+            "........."
+            "........."
+            "....B...."
+            ".BBBBB.B."
+            ".B.....B."
+            ".B.....B."
+            ".BBBBBBB."
+            ".........";
+    levelCreator.write_door(2, 2, 5, 6, 3, RIGHT);
     levelCreator.write_level_bord(lBord);
-    char wonky[] =
-            "......"
-            "..BBB."
-            "...B.."
-            "...B.."
-            ".BBB.."
-            "......";
-    levelCreator.write_wonky(2, 3, 4, wonky, 6, 6);
     int selectable = 0;
-    for (auto curr : {3, 4, 5, 6, 7, 8, 9})
-        selectable |= 1 << curr;
-    levelCreator.write_flag(9, selectable, 11, 2);
-    levelCreator.write_ath(3, 2, 3);
-    levelCreator.write_ath(4, 3, 8);
-    levelCreator.write_ath(5, 4, 8);
-    levelCreator.write_ath(6, 5, 8);
-    levelCreator.write_ath(7, 6, 8);
-    levelCreator.write_ath(8, 7, 8);
-    levelCreator.write_ath(9, 8, 8);
+    for (auto id : {3, 4, 5, 6})
+        selectable |= 1 << id;
+    levelCreator.write_flag(7, selectable, 1, 2);
+    levelCreator.write_ath(3, 3, 5);
+    levelCreator.write_ath(4, 4, 5);
+    levelCreator.write_ath(5, 5, 5);
+    levelCreator.write_ath(6, 6, 5);
 }

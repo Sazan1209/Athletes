@@ -1,34 +1,43 @@
 //
-// Created by mikhail on 24.04.22.
+// Created by mikhail on 23.04.22.
 //
 
 
 #include "LevelCreator.h"
 
 void level5(){
-    LevelCreator levelCreator("../files/Level5.bin",7, 12);
+    LevelCreator levelCreator("../files/Level5.bin",10, 13);
     levelCreator.begin_level();
     char lBord[] =
-            "............"
-            "............"
-            ".B.......BB."
-            ".B.......BB."
-            ".B.......BB."
-            ".BBBBBBBBBB."
-            "............";
+            "............."
+            "............."
+            "............."
+            "...........B."
+            ".BBB...BBBBB."
+            "........BBBB."
+            "........BBBB."
+            ".BB...BBBBBB."
+            "............."
+            ".BBBBBBBBBBB."
+            ".............";
     levelCreator.write_level_bord(lBord);
-    char wonky1[] =
-            "......."
-            ".BBBBB."
-            ".......";
-    levelCreator.write_wonky(2, 3, 2, wonky1, 3, 7);
-    char wonky2[] =
-            "....."
-            ".BBB."
-            ".....";
-    levelCreator.write_wonky(3, 4, 3, wonky2, 3, 5);
-    levelCreator.write_block(4, 5, 4);
-    levelCreator.write_flag(8, 1 << 6 | 1 << 7, 10, 1);
-    levelCreator.write_ath(6, 6, 4);
-    levelCreator.write_ath(7, 7, 4);
+    char wonky[] =
+            "......"
+            "..BBB."
+            "...B.."
+            "...B.."
+            ".BBB.."
+            "......";
+    levelCreator.write_wonky(2, 3, 4, wonky, 6, 6);
+    int selectable = 0;
+    for (auto curr : {3, 4, 5, 6, 7, 8, 9})
+        selectable |= 1 << curr;
+    levelCreator.write_flag(9, selectable, 11, 2);
+    levelCreator.write_ath(3, 2, 3);
+    levelCreator.write_ath(4, 3, 8);
+    levelCreator.write_ath(5, 4, 8);
+    levelCreator.write_ath(6, 5, 8);
+    levelCreator.write_ath(7, 6, 8);
+    levelCreator.write_ath(8, 7, 8);
+    levelCreator.write_ath(9, 8, 8);
 }

@@ -73,11 +73,13 @@ void LevelLoader::load_level(int level, sf::RenderWindow *window, Control *contr
                     spec[size - 1] = {read(), read(), read()};
                 }
                 wonkyFactory.make_wonky(id, x, y, spec);
+                break;
             }
             case DOOR:{
                 int id = read(), buttonX = read(), buttonY = read();
                 int doorX = read(), doorY = read(), dir = read();
                 doorFactory.makeDoor(id, buttonX, buttonY, doorX, doorY, dir);
+                break;
             }
             default: break;
         }

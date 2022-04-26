@@ -74,9 +74,11 @@ add_executable(
         levelCreator/level3.cpp
         levelCreator/level4.cpp
         levelCreator/level5.cpp
-        ${src}
         levelCreator/level6.cpp
-)
+        levelCreator/level7.cpp
+        levelCreator/level8.cpp
+        ${src}
+        levelCreator/level9.cpp)
 
 target_include_directories(
         levelCreator
