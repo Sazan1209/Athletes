@@ -10,17 +10,15 @@
 class Single : virtual public MapObject{
 
 public:
-    std::vector<int> getDirOffsets(int dir) override;
-    int getDirMoveType(int dir) override;
-    void place(GameMap &m, size_t coord) override;
-    void displace(GameMap &m, size_t coord) override;
+    bool move(MapMaster &master, MoveState &state, int dir) override;
+    void place(GameMap &m, int coord) override;
+    void displace(GameMap &m, int coord) override;
 
-    Single(int id, int mapWidth, std::vector<int> dirMoveType);
-    ~Single() = default;
+    explicit Single(int id);
+    ~Single() override = default;
 
-private:
-    const int mapWidth;
-    std::vector<int> dirMoveType;
+protected:
+    bool move_simple(MapMaster &master, MoveState &state, int dir);
 };
 
 

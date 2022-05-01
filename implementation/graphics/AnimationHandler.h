@@ -21,7 +21,7 @@ public:
 private:
     sf::Clock timer;
     std::vector<AnimatedObject *> objList;
-    const sf::Time frameLen = sf::microseconds(70000); //todo set frameLen
+    const sf::Time frameLen = sf::microseconds(80000); //todo set frameLen
     Renderer *renderer = nullptr;
 };
 

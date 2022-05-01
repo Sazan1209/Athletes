@@ -17,10 +17,12 @@ public:
     void write_ath(int id, int x, int y);
     void write_block(int id, int x, int y);
     void write_flag(int id, int selectable, int x, int y);
+    void write_wonky(int id, int x, int y, const char *wonky, int n, int m);
+    void write_door(int id, int buttonX, int buttonY, int doorX, int doorY, int dir);
 private:
     std::ofstream level;
     void write(int curr);
-    int tile(int coord, const char *bord);
+    int tile(int coord, const char *bord, int n, int m);
     int n, m;
 };
 

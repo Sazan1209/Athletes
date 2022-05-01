@@ -9,14 +9,16 @@
 #include "SFML/Graphics.hpp"
 
 class Storage;
+class Control;
 
 class FlagFactory {
 public:
     Flag* make_flag(int id, int selectable, int x, int y);
-    FlagFactory(int mapWidth, Storage *storage);
+    FlagFactory(int mapWidth, Storage *storage, sf::Vector2f graphicOffset);
 
 private:
-    sf::Sprite body;
+    sf::Vector2f graphicOffset;
+    sf::Sprite body, victoryScreen;
     int mapWidth;
     Storage* storage;
 };

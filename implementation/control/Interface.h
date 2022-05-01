@@ -10,6 +10,7 @@
 class Button;
 class Control;
 class Renderer;
+class Message;
 
 class Interface {
 public:
@@ -17,11 +18,11 @@ public:
     Interface() = default;
     void set_links(sf::Window *window, Control *control, Renderer *renderer);
     void add_button(Button *button);
-    void clear_buttons();
+    void send_message(const Message& message);
+    bool shift_is_pressed();
 private:
     bool handle_key(const sf::Event &event);
     bool handle_click(const sf::Event &event);
-    bool handle_move(const sf::Event &event);
     bool handle_key_release(const sf::Event &event);
 
     std::vector<Button *> buttonList;

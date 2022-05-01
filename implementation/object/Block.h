@@ -13,14 +13,14 @@ class BlockFactory;
 
 class Block : virtual public Single, virtual public AnimatedObject  {
 public:
-    void setAnimation(AnimationSetter *setter) override;
-    void nextAnimationFrame() override;
-    std::vector<sf::Sprite> &get_sprites() override;
-    Block(int id, int mapWidth);
-    ~Block() = default;
+    int set_animation(AnimationSetter &setter) override;
+    void next_animation_frame() override;
+    void render(sf::RenderWindow &window) override;
+    explicit Block(int id);
+    ~Block() override = default;
 
 private:
-    std::vector<sf::Sprite> body;
+    sf::Sprite body;
     sf::Vector2f moveOffset{};
     int moveFrameCount = 0;
     friend BlockFactory;

@@ -13,12 +13,13 @@ class Storage;
 class LevelBordFactory {
 public:
     LevelBord *make_level(const std::vector<std::tuple<int, int, int>> &spec);
-    LevelBordFactory(int mapWidth, int mapHeight, Storage *storage);
+    LevelBordFactory(int mapWidth, int mapHeight, Storage *storage, sf::Vector2f graphicOffset);
 
 private:
+    sf::Vector2f graphicOffset;
     int mapWidth, mapHeight;
     Storage *storage;
-    std::vector<sf::Sprite> tileSet;
+    std::vector<sf::Texture> *textures;
 };
 
 

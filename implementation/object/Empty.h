@@ -9,12 +9,12 @@
 
 class Empty : public MapObject {
 public:
-    void place(GameMap &m, size_t coord) override;
-    void displace(GameMap &m, size_t coord) override;
-    std::vector<int> getDirOffsets(int dir) override;
-    int getDirMoveType(int dir) override;
+
+    bool move(MapMaster &master, MoveState &state, int dir) override;
+    void place(GameMap &m, int coord) override;
+    void displace(GameMap &m, int coord) override;
     Empty();
-    ~Empty() = default;
+    ~Empty() override = default;
 };
 
 #endif //ATHLETES_EMPTY_H

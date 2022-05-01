@@ -8,21 +8,19 @@
 #include "globals.h"
 
 using namespace dirEnum;
-using namespace moveTypeEnum;
 using namespace Globals;
 
-std::vector<sf::Sprite> &Block::get_sprites() { return body; }
 
-void Block::nextAnimationFrame() {
+void Block::next_animation_frame() {
     if (moveFrameCount){
-        body[0].move(moveOffset);
+        body.move(moveOffset);
         moveFrameCount--;
     }
 }
 
-void Block::setAnimation(AnimationSetter *setter) {
-    if (setter->isMoving(id)){
-        switch (setter->getMoveDir()) {
+int Block::set_animation(AnimationSetter &setter) {
+    if (setter.isMoving(id)){
+        switch (setter.getMoveDir()) {
             case UP :{
                 moveOffset = static_cast<sf::Vector2f>(sf::Vector2i(0, -tileHeight / 3));
                 break;
@@ -36,12 +34,17 @@ void Block::setAnimation(AnimationSetter *setter) {
                 break;
             }
             case LEFT :{
-                moveOffset = static_cast<sf::Vector2f>(sf::Vector2i(tileWidth / 3, 0));
+                moveOffset = static_cast<sf::Vector2f>(sf::Vector2i(-tileWidth / 3, 0));
                 break;
             }
         }
-        moveFrameCount = 3;
+        return moveFrameCount = 3;
     }
+    return 0;
 }
 
-Block::Block(int id, int mapWidth) : Object(id), Single(id, mapWidth, {SIMPLE, SIMPLE, SIMPLE, SIMPLE}) {}
+Block::Block(int id) : Object(id), Single(id) {}
+
+void Block::render(sf::RenderWindow &window) {
+    window.draw(body);
+}

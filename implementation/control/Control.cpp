@@ -12,6 +12,7 @@
 #include "SFML/Graphics.hpp"
 #include "globals.h"
 #include "filesEnum.h"
+#include "MenuLoader.h"
 
 using namespace sf;
 using namespace dirEnum;
@@ -19,7 +20,14 @@ using namespace commTypeEnum;
 
 void Control::add_message(const Message &message) { commandLog.push(message); }
 
-void Control::controlLoop() {
+void Control::level_loop(int level_num) {
+    clear();
+    loader->load_level(level_num, &window, this, storage);
+    interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
+    mapMaster = reinterpret_cast<MapMaster *>(storage->get(storageTypesEnum::MAP_MASTER));
+    graphicLogic = reinterpret_cast<GraphicLogic *>(storage->get(storageTypesEnum::GRAPHIC_LOGIC));
+    graphicLogic->add_event({MOVE_EVENT, {MIDDLE}});
+    graphicLogic->graphic_loop();
     while (true){
         interface->read_input();
         while (!commandLog.empty()){
@@ -30,21 +38,12 @@ void Control::controlLoop() {
                 case CLEAR_ATH:
                     troupe.clear();
                     break;
-                case RI_PRESS:
-                    move(RIGHT);
+                case ARR_PRESS:
+                    move(commandLog.front().data[0]);
                     break;
-                case UP_PRESS:
-                    move(UP);
-                    break;
-                case DO_PRESS:
-                    move(DOWN);
-                    break;
-                case LE_PRESS:
-                    move(LEFT);
-                    break;
-                case ESC_PRESS:
                 case WIN:
-                    quit();
+                case ESC_PRESS:
+                    clear();
                     return;
                 default: break;
             }
@@ -56,10 +55,10 @@ void Control::controlLoop() {
 Control::Control() : storage(new Storage), loader(new LevelLoader()){
    window.create(VideoMode(Globals::windowWidth, Globals::windowHeight),
                  "Athlete", Style::Titlebar);
-   loader->load_level(1, &window, this, storage);
-   interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
-   mapMaster = reinterpret_cast<MapMaster *>(storage->get(storageTypesEnum::MAP_MASTER));
-   graphicLogic = reinterpret_cast<GraphicLogic *>(storage->get(storageTypesEnum::GRAPHIC_LOGIC));
+   menuLoader = new MenuLoader(&window, this, storage);
+   interface = nullptr;
+   graphicLogic = nullptr;
+   mapMaster = nullptr;
 }
 
 void Control::move(int dir) {
@@ -67,16 +66,44 @@ void Control::move(int dir) {
     graphicLogic->graphic_loop();
 }
 
-void Control::quit() {
+void Control::clear() {
     storage->clear();
-    window.close();
+    troupe.clear();
+    interface = nullptr;
+    graphicLogic = nullptr;
+    mapMaster = nullptr;
     while (!commandLog.empty())
         commandLog.pop();
 }
 
 Control::~Control() {
-    quit();
+    window.close();
     delete storage;
     delete loader;
+    delete menuLoader;
 }
+
+void Control::menu_loop() {
+    menuLoader->load_menu();
+    interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
+    while (true){
+        interface->read_input();
+        while (!commandLog.empty()){
+            auto curr = commandLog.front();
+            commandLog.pop();
+            switch (curr.type) {
+                case LEVEL_SEL:
+                    level_loop(curr.data[0]);
+                    menuLoader->load_menu();
+                    interface = reinterpret_cast<Interface *>(storage->get(storageTypesEnum::INTERFACE));
+                    break;
+                case ESC_PRESS:
+                    clear();
+                    return;
+                default: break;
+            }
+        }
+    }
+}
+
 

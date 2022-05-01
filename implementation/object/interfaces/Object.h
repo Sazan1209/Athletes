@@ -9,7 +9,7 @@
 class Object {
 public:
     inline explicit Object(int id) : id(id) {}
-
+    virtual ~Object() = default;
     const int id;
 };
 

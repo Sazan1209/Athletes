@@ -19,8 +19,9 @@ LevelBord *LevelBordFactory::make_level(const std::vector<std::tuple<int, int, i
         int x, y, type;
         std::tie(x, y, type) = spec[i];
         levelBord->absTileCoord[i] = y * mapWidth + x;
-        levelBord->sprites[i] = tileSet[type];
-        levelBord->sprites[i].move(x * tileWidth, y * tileHeight);
+        levelBord->sprites[i].setTexture((*textures)[type]);
+        sf::Vector2i temp(x * tileWidth, y * tileHeight);
+        levelBord->sprites[i].move(static_cast<sf::Vector2f>(temp) + graphicOffset);
     }
     for (int i = 0; i < mapWidth; i ++){
         levelBord->absTileCoord.push_back(i);
@@ -35,13 +36,12 @@ LevelBord *LevelBordFactory::make_level(const std::vector<std::tuple<int, int, i
     return levelBord;
 }
 
-LevelBordFactory::LevelBordFactory(int mapWidth, int mapHeight, Storage *storage) : mapWidth(mapWidth), mapHeight(mapHeight), storage(storage), tileSet(16){
-    auto text = new std::vector<sf::Texture>(16);
+LevelBordFactory::LevelBordFactory(int mapWidth, int mapHeight, Storage *storage, sf::Vector2f graphicOffset) :
+mapWidth(mapWidth), mapHeight(mapHeight), storage(storage), graphicOffset(graphicOffset){
+    textures = new std::vector<sf::Texture>(16);
     for (int i = 0; i < 16; i ++){
-        (*text)[i].loadFromFile("../files/LevelBord.png", sf::Rect<int>(i * tileWidth, 0, tileWidth, tileHeight));
+        (*textures)[i].loadFromFile("../files/LevelBord.png",
+                                sf::Rect<int>(i * tileWidth, 0, tileWidth, tileHeight));
     }
-    storage->add_tileSet(text, L_BORD_TILE_SET);
-    for (int i = 0; i < 16; i ++){
-        tileSet[i].setTexture((*text)[i]);
-    }
+    storage->add_tileSet(textures, L_BORD_TILE_SET);
 }

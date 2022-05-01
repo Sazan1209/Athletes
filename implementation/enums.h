@@ -5,16 +5,6 @@
 #ifndef ATHLETES_ENUMS_H
 #define ATHLETES_ENUMS_H
 
-
-namespace moveTypeEnum{
-    enum moveType{
-        ATHLETE_DOWN,
-        SIMPLE,
-        NONE,
-        EMPTY
-    };
-}
-
 namespace specialTypeEnum{
     enum specialType{
         FLAG
@@ -34,17 +24,12 @@ namespace dirEnum{
 namespace commTypeEnum{
     enum commType{
         ESC_PRESS,
-        RI_PRESS,
-        LE_PRESS,
-        UP_PRESS,
-        DO_PRESS,
+        ARR_PRESS,
+        LEVEL_SEL,
         WIN,
         ADD_ATH,
         CLEAR_ATH,
-        MOVE_UP_EVENT,
-        MOVE_RI_EVENT,
-        MOVE_DO_EVENT,
-        MOVE_LE_EVENT,
+        MOVE_EVENT,
         SPECIAL_EVENT
     };
 }

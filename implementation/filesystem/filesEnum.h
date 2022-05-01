@@ -11,25 +11,25 @@ namespace entityTypeEnum{
         ATHLETE_TILE_SET,
         BLOCK_TILE_SET,
         L_BORD_TILE_SET,
-        FLAG_TILE, //Tile sets have to go first
+        WONKY_TILE_SET,
+        FLAG_TILE,
+        DOOR_TILE_SET,
+        MENU_BUTTON_TILE_SET, //tile sets have to go first
         ATHLETE,
         BLOCK,
         LEVEL_BORD,
+        DOOR,
+        WONKY,
         FLAG
     };
 }
 
 namespace filesConstants{
-    constexpr int tileSetsNum = 4;
+    constexpr int tileSetsNum = 7;
 }
 
 namespace storageTypesEnum{
     enum storageTypes{
-        ANIMATED = 1,
-        BUTTON = 2,
-        GRAPHIC = 4,
-        MAP = 8,
-        SPECIAL = 16,
         INTERFACE,
         GRAPHIC_LOGIC,
         MAP_MASTER

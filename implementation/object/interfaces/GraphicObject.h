@@ -10,7 +10,8 @@
 
 class GraphicObject : virtual public Object {
 public:
-    virtual std::vector<sf::Sprite> &get_sprites() = 0;
+    virtual void render(sf::RenderWindow &window) = 0;
+    ~GraphicObject() override = default;
 };
 
 

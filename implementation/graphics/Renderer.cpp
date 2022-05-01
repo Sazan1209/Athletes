@@ -9,11 +9,8 @@ using namespace sf;
 
 void Renderer::render() {
     window->clear(Color(48, 10, 36));
-    for (auto &obj : objList){
-        for (auto &sprite : obj->get_sprites()){
-            window->draw(sprite);
-        }
-    }
+    for (auto &obj : objList)
+        obj->render(*window);
     window->display();
 }
 

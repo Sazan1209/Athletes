@@ -9,13 +9,15 @@
 #include "Object.h"
 
 class GameMap;
+class MapMaster;
+class MoveState;
 
 class MapObject : virtual public Object{
 public:
-    virtual std::vector<int> getDirOffsets(int dir) = 0;
-    virtual int getDirMoveType(int dir) = 0;
-    virtual void place(GameMap &m, size_t coord) = 0;
-    virtual void displace(GameMap &m, size_t coord) = 0;
+    virtual bool move(MapMaster &master, MoveState &state, int dir) = 0;
+    virtual void place(GameMap &m, int coord) = 0;
+    virtual void displace(GameMap &m, int coord) = 0;
+    ~MapObject() override = default;
 };
 
 
