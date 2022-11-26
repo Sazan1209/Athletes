@@ -12,15 +12,15 @@ class Control;
 class Storage;
 
 class AthFactory {
-public:
-    AthFactory(int mapWidth, Storage *storage, sf::Vector2f graphicOffset);
-    Athlete *make_athlete(int id, int x, int y);
-private:
-    sf::Vector2f graphicOffset;
-    int mapWidth;
-    std::vector<sf::Sprite> tileSet;
-    Storage* storage;
+ public:
+  AthFactory(int mapWidth, Storage* storage, sf::Vector2f graphicOffset);
+  Athlete* make_athlete(int id, int x, int y);
+
+ private:
+  sf::Vector2f graphicOffset;
+  int mapWidth;
+  std::vector<sf::Sprite> tileSet;
+  Storage* storage;
 };
 
-
-#endif //ATHLETES_ATHFACTORY_H
+#endif  // ATHLETES_ATHFACTORY_H

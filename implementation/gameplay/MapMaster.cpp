@@ -3,78 +3,79 @@
 //
 
 #include "MapMaster.h"
-#include "MapObject.h"
-#include "Special.h"
+
 #include <bitset>
-#include "enums.h"
-#include "GraphicLogic.h"
+
 #include "Control.h"
+#include "GraphicLogic.h"
+#include "MapObject.h"
 #include "MoveState.h"
+#include "Special.h"
+#include "enums.h"
 
 using namespace dirEnum;
 using std::bitset;
 using std::vector;
 
-void MapMaster::move(const vector<int> &ids, int dir) {
-    MoveState state;
-    for (auto currId: ids) {
-        state.save();
-        if (getById(currId).move(*this, state, dir))
-            state.merge();
-        else
-            state.discard();
-    }
+void MapMaster::move(const vector<int>& ids, int direction) {
+  MoveState state;
+  for (auto currId : ids) {
+    state.save();
+    if (getById(currId).move(*this, state, direction))
+      state.merge();
+    else
+      state.discard();
+  }
 
-    auto &moveIds = state.getIds();
-    if (moveIds.empty())
-        return;
-    for (auto currId: moveIds) {
-        change_coord(currId, step[dir]);
-    }
-    Message message{commTypeEnum::MOVE_EVENT, {dir}};
-    message.data.insert(message.data.end(), moveIds.begin(), moveIds.end());
-    send_message(message);
-    check_special();
-    if (didWin)
-        return;
-    move(objIds, DOWN);
+  auto& moveIds = state.getIds();
+  if (moveIds.empty()) return;
+  for (auto currId : moveIds) {
+    change_coord(currId, step[direction]);
+  }
+  Message message{commTypeEnum::MOVE_EVENT, {direction}};
+  message.data.insert(message.data.end(), moveIds.begin(), moveIds.end());
+  send_message(message);
+  check_special();
+  if (didWin) {
+    return;
+  }
+  move(objectIds, DOWN);
 }
 
 void MapMaster::check_special() {
-    Message message({commTypeEnum::SPECIAL_EVENT, {}});
-    for (Special *obj : specList){
-        if (obj->specialAct(*this)){
-            message.data.push_back(obj->id);
-        }
-        if (didWin)
-            return;
+  Message message({commTypeEnum::SPECIAL_EVENT, {}});
+  for (Special* object : specialList) {
+    if (object->special_act(*this)) {
+      message.data.push_back(object->id);
     }
-    if (!message.data.empty()) {
-        send_message(message);
-    }
+    if (didWin) return;
+  }
+  if (!message.data.empty()) {
+    send_message(message);
+  }
 }
 
-void MapMaster::place_obj(MapObject *curr, int coord) {
-    place(curr, coord);
-    objIds.push_back(curr->id);
+void MapMaster::place_object(MapObject* curr, int coord) {
+  place(curr, coord);
+  objectIds.push_back(curr->id);
 }
 
-void MapMaster::place_spec(Special *curr) {specList.push_back(curr);}
+void MapMaster::place_special(Special* curr) { specialList.push_back(curr); }
 
-void MapMaster::set_links(GraphicLogic *gcLogic, Control *contr){
-    graphicLogic = gcLogic;
-    control = contr;
+void MapMaster::set_links(GraphicLogic* graphicLogic1, Control* control1) {
+  graphicLogic = graphicLogic1;
+  control = control1;
 }
 
-MapMaster::MapMaster(int n, int m) : GameMap(n, m){ }
+MapMaster::MapMaster(int n, int m) : GameMap(n, m) {}
 
-void MapMaster::send_message(const Message &message) {
-    graphicLogic->add_event(message);
+void MapMaster::send_message(const Message& message) {
+  graphicLogic->add_event(message);
 }
 
 void MapMaster::win(int flagId) {
-    send_message({commTypeEnum::SPECIAL_EVENT, {flagId}});
-    send_message({commTypeEnum::WIN, {}});
-    control->add_message({commTypeEnum::WIN, {}});
-    didWin = true;
+  send_message({commTypeEnum::SPECIAL_EVENT, {flagId}});
+  send_message({commTypeEnum::WIN, {}});
+  control->add_message({commTypeEnum::WIN, {}});
+  didWin = true;
 }

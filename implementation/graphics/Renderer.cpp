@@ -3,21 +3,17 @@
 //
 
 #include "Renderer.h"
+
 #include "GraphicObject.h"
 
 using namespace sf;
 
 void Renderer::render() {
-    window->clear(Color(48, 10, 36));
-    for (auto &obj : objList)
-        obj->render(*window);
-    window->display();
+  window->clear(Color(48, 10, 36));
+  for (auto& object : objects) object->render(*window);
+  window->display();
 }
 
-void Renderer::add_obj(GraphicObject *obj) {
-    objList.push_back(obj);
-}
+void Renderer::add_object(GraphicObject* obj) { objects.push_back(obj); }
 
-void Renderer::set_window(sf::RenderWindow *wind) {
-    window = wind;
-}
+void Renderer::set_window(sf::RenderWindow* wind) { window = wind; }

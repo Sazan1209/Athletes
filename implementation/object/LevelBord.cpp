@@ -3,25 +3,23 @@
 //
 
 #include "LevelBord.h"
-#include "GameMap.h"
-#include "enums.h"
-#include "globals.h"
 
-void LevelBord::place(GameMap &m, int coord) {
-    for (auto currCoord : absTileCoord){
-        m.set(currCoord, id);
-    }
+#include "GameMap.h"
+
+void LevelBord::place(GameMap& map, int coord) {
+  for (auto currCoord : tileAbsoluteCoord) {
+    map.set(currCoord, id);
+  }
 }
 
-void LevelBord::displace(GameMap &m, int coord) { }
+void LevelBord::displace(GameMap& map, int coord) {}
 
 LevelBord::LevelBord() : Object(1) {}
 
-bool LevelBord::move(MapMaster &master, MoveState &state, int dir) {
-    return false;
+bool LevelBord::move(MapMaster& master, MoveState& state, int direction) {
+  return false;
 }
 
-void LevelBord::render(sf::RenderWindow &window) {
-    for (auto &sprite : sprites)
-        window.draw(sprite);
+void LevelBord::render(sf::RenderWindow& window) {
+  for (auto& sprite : sprites) window.draw(sprite);
 }

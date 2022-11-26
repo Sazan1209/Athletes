@@ -11,16 +11,17 @@
 class Storage;
 
 class LevelBordFactory {
-public:
-    LevelBord *make_level(const std::vector<std::tuple<int, int, int>> &spec);
-    LevelBordFactory(int mapWidth, int mapHeight, Storage *storage, sf::Vector2f graphicOffset);
+ public:
+  LevelBord* make_level(
+      const std::vector<std::tuple<int, int, int>>& description);
+  LevelBordFactory(int mapWidth, int mapHeight, Storage* storage,
+                   sf::Vector2f graphicOffset);
 
-private:
-    sf::Vector2f graphicOffset;
-    int mapWidth, mapHeight;
-    Storage *storage;
-    std::vector<sf::Texture> *textures;
+ private:
+  sf::Vector2f graphicOffset;
+  int mapWidth, mapHeight;
+  Storage* storage;
+  std::vector<sf::Texture>* textures;
 };
 
-
-#endif //ATHLETES_LEVELBORDFACTORY_H
+#endif  // ATHLETES_LEVELBORDFACTORY_H

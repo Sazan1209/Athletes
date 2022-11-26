@@ -3,8 +3,8 @@
 //
 #include "Control.h"
 
-int main(){
-    Control control;
-    //control.level_loop(1);
-    control.menu_loop();
+int main() {
+  Control control;
+  // control.level_loop(1);
+  control.menu_loop();
 }

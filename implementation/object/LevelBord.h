@@ -5,37 +5,35 @@
 #ifndef ATHLETES_LEVELBORD_H
 #define ATHLETES_LEVELBORD_H
 
-#include "MapObject.h"
 #include "GraphicObject.h"
+#include "MapObject.h"
 
 class LevelBordFactory;
 
-class LevelBord : public MapObject, public GraphicObject{
+class LevelBord : public MapObject, public GraphicObject {
+ public:
+  bool move(MapMaster& master, MoveState& state, int direction) override;
+  void place(GameMap& map, int coord) override;
+  // Not actually supposed to be called
+  void displace(GameMap& map, int coord) override;
+  void render(sf::RenderWindow& window) override;
 
-public:
-    bool move(MapMaster &master, MoveState &state, int dir) override;
-    void place(GameMap &m, int coord) override;
-    //Not actually supposed to be called
-    void displace(GameMap &m, int coord) override;
-    void render(sf::RenderWindow &window) override;
+  LevelBord();
+  ~LevelBord() override = default;
+  enum tileNames {
+    B_TILE,
+    O_TILE,
+    I_TILE,
+    L_TILE = 6,
+    II_TILE = 10,
+    C_TILE = 12
+  };
 
-    LevelBord();
-    ~LevelBord() override = default;
-    enum tileNames{
-        B_TILE,
-        O_TILE,
-        I_TILE,
-        L_TILE = 6,
-        II_TILE = 10,
-        C_TILE = 12
-    };
-private:
+ private:
+  std::vector<sf::Sprite> sprites;
+  std::vector<int> tileAbsoluteCoord;
 
-    std::vector<sf::Sprite> sprites;
-    std::vector<int> absTileCoord;
-
-    friend LevelBordFactory;
+  friend LevelBordFactory;
 };
 
-
-#endif //ATHLETES_LEVELBORD_H
+#endif  // ATHLETES_LEVELBORD_H

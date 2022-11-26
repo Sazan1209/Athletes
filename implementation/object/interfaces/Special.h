@@ -9,9 +9,9 @@
 class MapMaster;
 
 class Special : virtual public Object {
-public:
-    virtual bool specialAct(MapMaster &master) = 0;
-    ~Special() override = default;
+ public:
+  virtual bool special_act(MapMaster& master) = 0;
+  ~Special() override = default;
 };
 
-#endif //ATHLETES_SPECIAL_H
+#endif  // ATHLETES_SPECIAL_H

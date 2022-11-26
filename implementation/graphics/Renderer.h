@@ -10,16 +10,16 @@
 class GraphicObject;
 
 class Renderer {
-public:
-    void add_obj(GraphicObject *obj);
-    void render();
-    void set_window(sf::RenderWindow *window);
-    Renderer() = default;
-    ~Renderer() = default;
-private:
-    sf::RenderWindow *window = nullptr;
-    std::vector<GraphicObject *> objList;
+ public:
+  void add_object(GraphicObject* obj);
+  void render();
+  void set_window(sf::RenderWindow* window);
+  Renderer() = default;
+  ~Renderer() = default;
+
+ private:
+  sf::RenderWindow* window = nullptr;
+  std::vector<GraphicObject*> objects;
 };
 
-
-#endif //ATHLETES_RENDERER_H
+#endif  // ATHLETES_RENDERER_H

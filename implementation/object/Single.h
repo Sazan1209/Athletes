@@ -7,19 +7,17 @@
 
 #include "MapObject.h"
 
-class Single : virtual public MapObject{
+class Single : virtual public MapObject {
+ public:
+  bool move(MapMaster& master, MoveState& state, int direction) override;
+  void place(GameMap& map, int coord) override;
+  void displace(GameMap& map, int coord) override;
 
-public:
-    bool move(MapMaster &master, MoveState &state, int dir) override;
-    void place(GameMap &m, int coord) override;
-    void displace(GameMap &m, int coord) override;
+  explicit Single(int id);
+  ~Single() override = default;
 
-    explicit Single(int id);
-    ~Single() override = default;
-
-protected:
-    bool move_simple(MapMaster &master, MoveState &state, int dir);
+ protected:
+  bool move_simple(MapMaster& master, MoveState& state, int direction);
 };
 
-
-#endif //ATHLETES_SINGLE_H
+#endif  // ATHLETES_SINGLE_H

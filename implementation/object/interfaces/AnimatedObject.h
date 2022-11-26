@@ -8,12 +8,12 @@
 #include "GraphicObject.h"
 class AnimationSetter;
 
-class AnimatedObject : virtual public GraphicObject{
-public:
-    virtual void next_animation_frame() = 0;
-    virtual int set_animation(AnimationSetter &setter) = 0;
+class AnimatedObject : virtual public GraphicObject {
+ public:
+  virtual void next_animation_frame() = 0;
+  virtual int set_animation(AnimationSetter& setter) = 0;
 
-    ~AnimatedObject() override = default;
+  ~AnimatedObject() override = default;
 };
 
-#endif //ATHLETES_ANIMATEDOBJECT_H
+#endif  // ATHLETES_ANIMATEDOBJECT_H

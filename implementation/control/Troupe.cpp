@@ -8,6 +8,4 @@ void Troupe::add(int id) { ids.insert(id); }
 
 void Troupe::clear() { ids = {}; }
 
-std::vector<int> Troupe::get_ath_ids() {
-    return {ids.begin(), ids.end()};
-}
+std::vector<int> Troupe::get_ath_ids() { return {ids.begin(), ids.end()}; }

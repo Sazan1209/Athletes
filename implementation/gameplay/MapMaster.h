@@ -7,6 +7,7 @@
 
 #include <bitset>
 #include <queue>
+
 #include "GameMap.h"
 
 class Control;
@@ -14,31 +15,28 @@ class Special;
 class Message;
 class GraphicLogic;
 
-class MapMaster : public GameMap{
+class MapMaster : public GameMap {
+ public:
+  void move(const std::vector<int>& athleteId, int direction);
+  void win(int flagId);
 
-public:
+  void place_object(MapObject* curr, int coord);
+  void place_special(Special* curr);
+  void set_links(GraphicLogic* graphicLogic, Control* control);
 
-    void move(const std::vector<int> &athleteId, int dir);
-    void win(int flagId);
+  MapMaster(int n, int m);
+  ~MapMaster() override = default;
 
-    void place_obj(MapObject *curr, int coord);
-    void place_spec(Special *curr);
-    void set_links(GraphicLogic *graphicLogic, Control *control);
+ private:
+  void check_special();
+  void send_message(const Message& message);
 
-    MapMaster(int n, int m);
-    ~MapMaster() override = default;
+  bool didWin = false;
+  std::vector<int> objectIds;
+  std::vector<Special*> specialList;
 
-private:
-    void check_special();
-    void send_message(const Message &message);
-
-    bool didWin = false;
-    std::vector<int> objIds;
-    std::vector<Special *> specList;
-
-    GraphicLogic *graphicLogic = nullptr;
-    Control *control = nullptr;
+  GraphicLogic* graphicLogic = nullptr;
+  Control* control = nullptr;
 };
 
-
-#endif //ATHLETES_MAPMASTER_H
+#endif  // ATHLETES_MAPMASTER_H

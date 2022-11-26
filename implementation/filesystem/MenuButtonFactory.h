@@ -10,13 +10,13 @@ class MenuButton;
 class Storage;
 
 class MenuButtonFactory {
-public:
-    MenuButton* make_menu_button(int id, int levelNum, sf::Vector2f graphCoord);
-    explicit MenuButtonFactory(Storage *storage);
-private:
-    std::vector<sf::Texture> *textures;
-    Storage *storage;
+ public:
+  MenuButton* make_menu_button(int id, int levelNum, sf::Vector2f graphCoord);
+  explicit MenuButtonFactory(Storage* storage);
+
+ private:
+  std::vector<sf::Texture>* textures;
+  Storage* storage;
 };
 
-
-#endif //ATHLETES_MENUBUTTONFACTORY_H
+#endif  // ATHLETES_MENUBUTTONFACTORY_H

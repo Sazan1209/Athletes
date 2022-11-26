@@ -5,13 +5,11 @@
 #ifndef ATHLETES_OBJECT_H
 #define ATHLETES_OBJECT_H
 
-
 class Object {
-public:
-    inline explicit Object(int id) : id(id) {}
-    virtual ~Object() = default;
-    const int id;
+ public:
+  inline explicit Object(int id) : id(id) {}
+  virtual ~Object() = default;
+  const int id;
 };
 
-
-#endif //ATHLETES_OBJECT_H
+#endif  // ATHLETES_OBJECT_H

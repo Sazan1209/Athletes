@@ -6,6 +6,7 @@
 #define ATHLETES_GRAPHICLOGIC_H
 
 #include <queue>
+
 #include "Message.h"
 
 class AnimationSetter;
@@ -14,19 +15,19 @@ class Renderer;
 class GameMap;
 
 class GraphicLogic {
-public:
-    void graphic_loop();
-    void add_event(const Message &message);
-    void set_links(AnimationSetter *animationSetter, AnimationHandler *animationHandler, Renderer *renderer);
-    GraphicLogic() = default;
-    ~GraphicLogic() = default;
-private:
+ public:
+  void graphic_loop();
+  void add_event(const Message& message);
+  void set_links(AnimationSetter* animationSetter,
+                 AnimationHandler* animationHandler, Renderer* renderer);
+  GraphicLogic() = default;
+  ~GraphicLogic() = default;
 
-    std::queue<Message> eventLog;
-    AnimationSetter *setter = nullptr;
-    AnimationHandler *animationHandler = nullptr;
-    Renderer *renderer = nullptr;
+ private:
+  std::queue<Message> eventLog;
+  AnimationSetter* setter = nullptr;
+  AnimationHandler* animationHandler = nullptr;
+  Renderer* renderer = nullptr;
 };
 
-
-#endif //ATHLETES_GRAPHICLOGIC_H
+#endif  // ATHLETES_GRAPHICLOGIC_H

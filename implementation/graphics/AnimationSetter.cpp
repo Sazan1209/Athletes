@@ -3,6 +3,7 @@
 //
 
 #include "AnimationSetter.h"
+
 #include "AnimatedObject.h"
 #include "GameMap.h"
 #include "enums.h"
@@ -10,57 +11,57 @@
 using namespace commTypeEnum;
 using namespace dirEnum;
 
-int AnimationSetter::set_move_anim(int dir, const std::vector<int> &ids) {
-    currDir = dir;
-    for (auto currId : ids){
-        animObjList[currId].second = true;
-    }
-    auto animFrames = set_animation(ids);
-    change_coord(ids, step[dir]);
-    for (auto currId : ids){
-        animObjList[currId].second = false;
-    }
-    currDir = MIDDLE;
-    return animFrames;
+int AnimationSetter::set_move_animation(int direction,
+                                        const std::vector<int>& ids) {
+  currDirection = direction;
+  for (auto currId : ids) {
+    animatedObjects[currId].second = true;
+  }
+  auto animFrames = set_animation(ids);
+  change_coord(ids, step[direction]);
+  for (auto currId : ids) {
+    animatedObjects[currId].second = false;
+  }
+  currDirection = MIDDLE;
+  return animFrames;
 }
 
-bool AnimationSetter::isMoving(int id) {
-    return (animObjList.find(id) != animObjList.end()) && animObjList[id].second;
+bool AnimationSetter::is_moving(int id) {
+  return (animatedObjects.find(id) != animatedObjects.end()) &&
+         animatedObjects[id].second;
 }
 
-int AnimationSetter::getMoveDir() { return currDir; }
+int AnimationSetter::get_move_direction() { return currDirection; }
 
-AnimationSetter::AnimationSetter(int n, int m) : GameMap(n, m){ }
+AnimationSetter::AnimationSetter(int n, int m) : GameMap(n, m) {}
 
-void AnimationSetter::add_anim_obj(AnimatedObject *obj, bool aSet) {
-    animObjList[obj->id] = {obj, false};
-    if (aSet)
-        alwaysSet.push_back(obj->id);
+void AnimationSetter::add_animated_object(AnimatedObject* object,
+                                          bool alwaysSet1) {
+  animatedObjects[object->id] = {object, false};
+  if (alwaysSet1) {
+    alwaysSet.push_back(object->id);
+  }
 }
 
-void AnimationSetter::add_obj(MapObject *obj, int coord) {
-    place(obj, coord);
+void AnimationSetter::add_object(MapObject* object, int coord) {
+  place(object, coord);
 }
 
-int AnimationSetter::set_special_anim(const std::vector<int> &ids) {
-    return set_animation(ids);
+int AnimationSetter::set_special_animation(const std::vector<int>& ids) {
+  return set_animation(ids);
 }
 
-int AnimationSetter::set_animation(const std::vector<int> &ids) {
-    int animFrames = 0;
-    for (auto currId : ids)
-        animFrames = std::max(animFrames, animObjList.at(currId).first->set_animation(*this));
-    for (auto currId : alwaysSet){
-        if (!animObjList.at(currId).second)
-            animFrames = std::max(animFrames, animObjList.at(currId).first->set_animation(*this));
-    }
-    return animFrames;
+int AnimationSetter::set_animation(const std::vector<int>& ids) {
+  int frames = 0;
+  for (auto currId : ids)
+    frames = std::max(frames,
+                      animatedObjects.at(currId).first->set_animation(*this));
+  for (auto currId : alwaysSet) {
+    if (!animatedObjects.at(currId).second)
+      frames = std::max(frames,
+                        animatedObjects.at(currId).first->set_animation(*this));
+  }
+  return frames;
 }
 
-void AnimationSetter::set_still_anim() {
-    set_animation({});
-}
-
-
-
-
+void AnimationSetter::set_still_animation() { set_animation({}); }

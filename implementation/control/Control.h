@@ -6,9 +6,10 @@
 #define ATHLETES_CONTROL_H
 
 #include <vector>
+
 #include "Interface.h"
-#include "Troupe.h"
 #include "SFML/Graphics.hpp"
+#include "Troupe.h"
 #include "queue"
 
 class MapMaster;
@@ -19,26 +20,25 @@ class GraphicLogic;
 class MenuLoader;
 
 class Control {
-public:
-    Control();
-    ~Control();
-    void add_message(const Message &message);
-    void level_loop(int levelLoop);
-    void menu_loop();
-    void move(int dir);
-    void clear();
+ public:
+  Control();
+  ~Control();
+  void add_message(const Message& message);
+  void level_loop(int levelLoop);
+  void menu_loop();
+  void move(int direction);
+  void clear();
 
-private:
-    Troupe troupe;
-    Interface *interface;
-    MapMaster *mapMaster;
-    GraphicLogic *graphicLogic;
-    LevelLoader *loader;
-    MenuLoader *menuLoader;
-    Storage *storage;
-    sf::RenderWindow window;
-    std::queue<Message> commandLog;
+ private:
+  Troupe troupe;
+  Interface* interface;
+  MapMaster* mapMaster;
+  GraphicLogic* graphicLogic;
+  LevelLoader* loader;
+  MenuLoader* menuLoader;
+  Storage* storage;
+  sf::RenderWindow window;
+  std::queue<Message> commandLog;
 };
 
-
-#endif //ATHLETES_CONTROL_H
+#endif  // ATHLETES_CONTROL_H

@@ -8,22 +8,23 @@
 class AnimatedObject;
 class Renderer;
 
-#include "SFML/System.hpp"
 #include <vector>
 
+#include "SFML/System.hpp"
+
 class AnimationHandler {
-public:
-    void animate(int minFrames);
-    void set_links(Renderer *renderer);
-    void add_obj(AnimatedObject* obj);
-    AnimationHandler() = default;
-    ~AnimationHandler() = default;
-private:
-    sf::Clock timer;
-    std::vector<AnimatedObject *> objList;
-    const sf::Time frameLen = sf::microseconds(80000); //todo set frameLen
-    Renderer *renderer = nullptr;
+ public:
+  void animate(int minFrames);
+  void set_links(Renderer* renderer);
+  void add_object(AnimatedObject* object);
+  AnimationHandler() = default;
+  ~AnimationHandler() = default;
+
+ private:
+  sf::Clock timer;
+  std::vector<AnimatedObject*> objects;
+  const sf::Time frameLength = sf::microseconds(80000);  // todo set frameLength
+  Renderer* renderer = nullptr;
 };
 
-
-#endif //ATHLETES_ANIMATIONHANDLER_H
+#endif  // ATHLETES_ANIMATIONHANDLER_H

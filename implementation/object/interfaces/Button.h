@@ -6,15 +6,15 @@
 #define ATHLETES_BUTTON_H
 
 #include <SFML/Window.hpp>
+
 #include "Object.h"
 
 class Interface;
 
-class Button : virtual public Object{
-public:
-    virtual bool click(sf::Event, Interface &interface) = 0;
-    ~Button() override = default;
+class Button : virtual public Object {
+ public:
+  virtual bool click(sf::Event, Interface& interface) = 0;
+  ~Button() override = default;
 };
 
-
-#endif //ATHLETES_BUTTON_H
+#endif  // ATHLETES_BUTTON_H

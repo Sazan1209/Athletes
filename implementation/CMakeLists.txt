@@ -93,6 +93,6 @@ target_link_libraries(
 
 
 if (MAKE_LEVELS)
-endif()
+endif ()
 
-set(EXECUTABLE_OUTPUT_PATH  ${CMAKE_SOURCE_DIR}/exe)
+set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/exe)

@@ -3,12 +3,13 @@
 //
 
 #include "Empty.h"
-#include "enums.h"
 
-Empty::Empty() : Object(0) { }
+Empty::Empty() : Object(0) {}
 
-void Empty::place(GameMap &m, int coord) { }
+void Empty::place(GameMap& m, int coord) {}
 
-void Empty::displace(GameMap &m, int coord) { }
+void Empty::displace(GameMap& m, int coord) {}
 
-bool Empty::move(MapMaster &master, MoveState &state, int dir) { return true; }
+bool Empty::move(MapMaster& master, MoveState& state, int direction) {
+  return true;
+}
